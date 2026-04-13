@@ -34,14 +34,14 @@ body {
 
 .scroll {
   overflow-x: hidden;
-  animation: scroll 20s linear infinite;
+  animation: scroll 40s linear infinite;
   white-space: nowrap;
   width: max-content;
 }
 
 @keyframes scroll {
   0% {
-    transform: translateX(100%);
+    transform: translateX(0);
   }
   100% {
     transform: translateX(-100%);

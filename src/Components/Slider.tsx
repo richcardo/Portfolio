@@ -29,11 +29,12 @@ export default function Slider() {
     figma,
     postman,
   ];
+  const allLogos =[...srcPath, ...srcPath, ...srcPath];
   return (
     <div className="bg-white/10 m-4 text-center">
       <h3 className="text-3xl font-bold">SKILLS</h3>
       <div className="flex gap-4 items-center justify-center py-3 scroll overflow-x-hidden scrollbar-hide">
-        {srcPath.map((src) => {
+        {allLogos.map((src) => {
           return (
             <div className="w-[100px] h-[100px] border border-white flex items-center justify-center p-3 rounded-md shadow-lg">
               <img src={src} alt="Skill" />

@@ -30,7 +30,8 @@ export default function Slider() {
     postman
 ];
   return (
-    <div className="bg-white/10 m-4">
+    <div className="bg-white/10 m-4 text-center">
+      <h3 className="text-3xl font-bold">SKILLS</h3>
       <div className="flex gap-4 items-center justify-center py-3 scroll">
         {srcPath.map((src) => {
           return (

@@ -23,7 +23,7 @@ body  {
 }
 
 .scroll {
-  overflow-x: auto;
+  overflow-x: hidden;
   animation : scroll 20s linear infinite;
 }
 

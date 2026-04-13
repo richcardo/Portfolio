@@ -4,6 +4,42 @@ import Delivery from "../../public/Screenshot 2026-04-07 035651.png";
 import ProjectCard from "../Components/ProjectCard";
 import attestato from "../../public/riccardo-cardia-1.png";
 import Slider from "../Components/Slider";
+import javascript from "../../public/javascript.png";
+import html from "../../public/html-5--v1.jpg";
+import bootstrap from "../../public/Bootstrap_logo.svg.png";
+import chatgpt from "../../public/chatgpt.jpg";
+import laravel from "../../public/Laravel.svg.png";
+import nodejs from "../../public/Node.js_logo.svg.png";
+import github from "../../public/Octicons-mark-github.svg.png";
+import tailwind from "../../public/Tailwind_CSS_Logo.svg.png";
+import vscode from "../../public/Visual_Studio_Code_1.35_icon.svg.png";
+import php from "../../public/PHP-logo.svg.png";
+import react from "../../public/React-icon.svg.png";
+import figma from "../../public/5968242.png";
+import postman from "../../public/5968381.png";
+
+const toDoListLogos = [
+  javascript,
+  html,
+  chatgpt,
+  nodejs,
+  github,
+  tailwind,
+  vscode,
+  react,
+  figma,
+  postman,
+];
+const deliverySystemLogos = [
+  laravel,
+  bootstrap,
+  php,
+  github,
+  vscode,
+  figma,
+  html,
+  javascript,
+];
 
 export default function Projects() {
   return (
@@ -15,7 +51,7 @@ export default function Projects() {
           photo={photo}
           title="TodoList"
           caption="Un'App toDoList che ti permette di aggiungere task e contrassegnarle come già svolte, possibilità di eliminare i task completati e di filtrare i task per tutti, Completati, In Corso."
-          logos={["../../public/React-icon.svg.png", "../../public/Tailwind_CSS_Logo.svg.png", "../../public/Octicons-mark-github.svg.png", "../../public/Visual_Studio_Code_1.35_icon.svg.png", "../../public/5968242.png", "../../public/html-5--v1.jpg", "../../public/javascript.png"]}
+          logos={toDoListLogos}
         />
         <Link to="/delivery-system">
           <ProjectCard
@@ -24,7 +60,7 @@ export default function Projects() {
             framework="LARAVEL"
             css="BOOTSTRAP"
             caption="Il gestionale per pizzerie che traccia le consegne, calcola i ricavi dei rider e ti fa risparmiare tempo!"
-            logos={["../../public/Laravel.svg.png", "../../public/Bootstrap_logo.svg.png","../../public/PHP-logo.svg.png", "../../public/Octicons-mark-github.svg.png", "../../public/Visual_Studio_Code_1.35_icon.svg.png", "../../public/5968242.png", "../../public/html-5--v1.jpg", "../../public/javascript.png"]}
+            logos={deliverySystemLogos}
           />
         </Link>
       </div>
@@ -36,7 +72,7 @@ export default function Projects() {
           className="w-1/2 h-auto"
         />
       </div>
-      <Slider/>
+      <Slider />
     </div>
   );
 }

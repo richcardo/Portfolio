@@ -5,6 +5,7 @@ type projectProps = {
   framework?: string;
   css? :string;
   caption: string;
+  logos? : Array<string>;
 };
 
 export default function ProjectCard({
@@ -14,6 +15,7 @@ export default function ProjectCard({
   framework = "REACTJS",
   css = "TAILWINDCSS",
   caption,
+  logos,
 }: projectProps) {
   return (
     <a href={src} target="_blank">
@@ -34,6 +36,11 @@ export default function ProjectCard({
           </div>
           <div className="ps-2">
             <h2 className="text-2xl font-bold">{title}</h2>
+          </div>
+          <div className="p-3 grid grid-cols-4 items-center gap-2">
+            {logos?.map((logo) => {
+              return <img src={logo} alt="" className="w-1/2 h-auto" />;
+            })}
           </div>
         </div>
       </div>

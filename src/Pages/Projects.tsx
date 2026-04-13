@@ -15,6 +15,7 @@ export default function Projects() {
           photo={photo}
           title="TodoList"
           caption="Un'App toDoList che ti permette di aggiungere task e contrassegnarle come già svolte, possibilità di eliminare i task completati e di filtrare i task per tutti, Completati, In Corso."
+          logos={["../../public/React-icon.svg.png", "../../public/Tailwind_CSS_Logo.svg.png", "../../public/Octicons-mark-github.svg.png", "../../public/Visual_Studio_Code_1.35_icon.svg.png", "../../public/5968242.png", "../../public/html-5--v1.jpg", "../../public/javascript.png"]}
         />
         <Link to="/delivery-system">
           <ProjectCard
@@ -23,6 +24,7 @@ export default function Projects() {
             framework="LARAVEL"
             css="BOOTSTRAP"
             caption="Il gestionale per pizzerie che traccia le consegne, calcola i ricavi dei rider e ti fa risparmiare tempo!"
+            logos={["../../public/Laravel.svg.png", "../../public/Bootstrap_logo.svg.png","../../public/PHP-logo.svg.png", "../../public/Octicons-mark-github.svg.png", "../../public/Visual_Studio_Code_1.35_icon.svg.png", "../../public/5968242.png", "../../public/html-5--v1.jpg", "../../public/javascript.png"]}
           />
         </Link>
       </div>

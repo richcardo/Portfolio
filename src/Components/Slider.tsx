@@ -32,7 +32,7 @@ export default function Slider() {
   return (
     <div className="bg-white/10 m-4 text-center">
       <h3 className="text-3xl font-bold">SKILLS</h3>
-      <div className="flex gap-4 items-center justify-center py-3 scroll">
+      <div className="flex flex-wrap gap-4 items-center justify-center py-3 scroll overflow-x-scroll scrollbar-hide">
         {srcPath.map((src) => {
           return (
             <div

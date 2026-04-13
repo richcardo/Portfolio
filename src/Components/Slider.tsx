@@ -1,19 +1,33 @@
+import javascript from "../../public/javascript.png";
+import html from "../../public/html-5--v1.jpg";
+import bootstrap from "../../public/Bootstrap_logo.svg.png"; 
+import chatgpt from "../../public/chatgpt.jpg";
+import csharp from "../../public/Csharp_Logo.png";
+import laravel from "../../public/Laravel.svg.png";  
+import nodejs from "../../public/Node.js_logo.svg.png";
+import github from "../../public/Octicons-mark-github.svg.png";
+import tailwind from "../../public/Tailwind_CSS_Logo.svg.png";   
+import vscode from "../../public/Visual_Studio_Code_1.35_icon.svg.png";
+import php from "../../public/PHP-logo.svg.png";
+import react from "../../public/React-icon.svg.png";
+import figma from "../../public/5968242.png";
+import postman from "../../public/5968381.png";
 export default function Slider() {
   const srcPath = [
-  "/javascript.png",
-  "/html-5--v1.jpg",
-  "/Bootstrap_logo.svg.png",
-  "/chatgpt.jpg",
-  "/Csharp_Logo.png",
-  "/Laravel.svg.png",
-  "/Node.js_logo.svg.png",
-  "/Octicons-mark-github.svg.png",
-  "/Tailwind_CSS_Logo.svg.png",
-  "/Visual_Studio_Code_1.35_icon.svg.png",
-  "/PHP-logo.svg.png",
-  "/React-icon.svg.png",
-  "/5968242.png",
-  "/5968381.png",
+    javascript,
+    html,
+    bootstrap,    
+    chatgpt,
+    csharp,
+    laravel,
+    nodejs,               
+    github,
+    tailwind,
+    vscode,
+    php,
+    react,
+    figma,
+    postman
 ];
   return (
     <div className="bg-white/10 m-4">

@@ -21,3 +21,17 @@ body  {
 .grey {
   color:grey;
 }
+
+.scroll {
+  overflow-x: auto;
+  animation : scroll 20s linear infinite;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}

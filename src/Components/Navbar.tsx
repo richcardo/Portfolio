@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Laptop } from "lucide-react";
 
+
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -15,7 +16,7 @@ function Navbar() {
         </div>
 
         {/* Desktop Menu */}
-        <ul className="hidden md:flex space-x-8 items-center text-mauve-700">
+        <ul className="hidden md:flex space-x-8 items-center text-dark">
           <li>
             <Link to="/" className="hover:text-blue-500">
               Home

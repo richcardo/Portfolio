@@ -31,7 +31,7 @@ export default function Slider() {
   ];
   const allLogos =[...srcPath, ...srcPath, ...srcPath];
   return (
-    <div className="bg-white/10 m-4 text-center">
+    <div className="bg-white/10 text-center">
       <h3 className="text-3xl font-bold">SKILLS</h3>
       <div className="flex gap-4 items-center justify-center py-3 scroll overflow-x-hidden scrollbar-hide">
         {allLogos.map((src) => {

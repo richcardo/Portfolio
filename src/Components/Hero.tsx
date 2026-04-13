@@ -17,7 +17,7 @@ function Hero() {
           Full Stack Web Developer
         </h1>
 
-        <p className="text-gray-300 max-w-xl mb-8 text-center">
+        <p className="text-gray-300 max-w-xl mb-8 text-center mx-auto">
           Specializzato in React, Laravel, Tailwind CSS e Bootstrap per la
           creazione di web app moderne e API scalabili.
         </p>

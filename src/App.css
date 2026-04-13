@@ -14,17 +14,29 @@
   font-style: normal;
 }
 
-body  {
-  font-family: Google Sans, Inter, Lora, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+body {
+  font-family:
+    Google Sans,
+    Inter,
+    Lora,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
 }
 
 .grey {
-  color:grey;
+  color: grey;
 }
 
 .scroll {
   overflow-x: hidden;
-  animation : scroll 20s linear infinite;
+  animation: scroll 20s linear infinite;
+  white-space: nowrap;
+  width: max-content;
 }
 
 @keyframes scroll {

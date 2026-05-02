@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Laptop } from "lucide-react";
 
-
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 

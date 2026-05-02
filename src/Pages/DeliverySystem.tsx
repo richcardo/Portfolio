@@ -151,7 +151,7 @@ export default function DeliverySystem() {
         <div className="flex justify-center gap-12">
           <div className="bg-white border border-sky-300 p-6 rounded-xl shadow hover:shadow-lg transition">
             <h3 className="text-xl font-semibold mb-4">Starter</h3>
-            <p className="mb-4">Tutte le funzioni base per pizzerie piccole</p>
+            <p className="mb-4">Tutte le funzioni base per la tua pizzeria!</p>
             <p className="text-2xl font-bold mb-6">79€/mese</p>
             <ul className="mb-10 text-left space-y-4">
               <li className="flex items-center gap-3 transition duration-200 hover:translate-x-1">

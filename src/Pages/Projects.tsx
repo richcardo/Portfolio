@@ -17,6 +17,23 @@ import php from "../../public/PHP-logo.svg.png";
 import react from "../../public/React-icon.svg.png";
 import figma from "../../public/5968242.png";
 import postman from "../../public/5968381.png";
+import rehacktor from "../../public/Screenshot 2026-05-06 alle 18.01.40.png";
+import supabase from "../../public/supabase.png";
+import reactjs from "../../public/riccardo-cardia_pages-to-jpg-0001.jpg";
+
+const rehacktorLogos = [
+  javascript,
+  html,
+  chatgpt,
+  nodejs,
+  github,
+  tailwind,
+  vscode,
+  react,
+  figma,
+  postman,
+  supabase,
+];
 
 const toDoListLogos = [
   javascript,
@@ -63,12 +80,24 @@ export default function Projects() {
             logos={deliverySystemLogos}
           />
         </Link>
+        <ProjectCard
+          photo={rehacktor}
+          title="Rehacktor"
+          caption="Sito web per la classificazione dei Giochi. Il sito è stato realizzato con React e Tailwind CSS."
+          logos={rehacktorLogos}
+        />
       </div>
       <div className="flex flex-col items-center gap-5 py-10">
         <h2 className="text-2xl font-bold">Attestato web developer</h2>
         <img
           src={attestato}
           alt="Attestato web developer"
+          className="w-1/2 h-auto"
+        />
+        <h2 className="text-2xl font-bold">Specializzazione ReactJS</h2>
+        <img
+          src={reactjs}
+          alt="specializzazione react js"
           className="w-1/2 h-auto"
         />
       </div>

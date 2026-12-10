@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import { motion, MotionConfig } from "framer-motion";
 import {
   ArrowRight,
@@ -26,12 +27,14 @@ import { GlassCard, Reveal, SectionHeader } from "../Components/ui";
 import logo from "../../public/WhatsApp Image 2026-04-07 at 8.56.52 AM.jpeg";
 
 /**
- * Video dimostrativo: quando sarà pronto, inserisci qui il link.
- * - File locale (es. "/pizzatrack-demo.mp4" dentro /public) → viene mostrato con <video>
+ * Video dimostrativo.
+ * - File locale (dentro /public, .mp4/.webm/.mov) → viene mostrato con <video>
  * - YouTube/Vimeo → usa l'URL di embed (es. "https://www.youtube.com/embed/ID")
- * Se resta null viene mostrato il segnaposto "in arrivo".
+ * Se è null viene mostrato il segnaposto "in arrivo".
  */
-const DEMO_VIDEO_URL: string | null = null;
+const DEMO_VIDEO_URL: string | null = "/pizzatrack-demo.webm";
+/** Fotogramma mostrato prima della riproduzione (solo per video locali). */
+const DEMO_VIDEO_POSTER = "/pizzatrack-demo-poster.jpg";
 
 const WHATSAPP_URL =
   "https://wa.me/393516679592?text=Salve%20sono%20interessato%20a%20PizzaTrack%20e%20vorrei%20richiedere%20maggiori%20informazioni";
@@ -214,6 +217,56 @@ function LiveMap({ showLabels = true, className = "" }: { showLabels?: boolean; 
         LIVE · 3 rider attivi
       </div>
     </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                  Video demo                                */
+/* -------------------------------------------------------------------------- */
+
+/** Video locale con pulsante play in sovrimpressione; dopo il primo avvio usa i controlli nativi. */
+function DemoVideo({ src, poster }: { src: string; poster: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [started, setStarted] = useState(false);
+
+  const start = () => {
+    setStarted(true);
+    void videoRef.current?.play();
+  };
+
+  return (
+    <>
+      <video
+        ref={videoRef}
+        src={src}
+        poster={poster}
+        controls={started}
+        playsInline
+        preload="none"
+        onPlay={() => setStarted(true)}
+        className="h-full w-full object-contain"
+      >
+        Il tuo browser non supporta la riproduzione del video.
+      </video>
+      {!started && (
+        <button
+          type="button"
+          onClick={start}
+          aria-label="Riproduci il video dimostrativo"
+          className="group absolute inset-0 flex flex-col items-center justify-center bg-[#05070d]/40 transition hover:bg-[#05070d]/25"
+        >
+          <span className="relative flex">
+            <span className="absolute inset-0 animate-ping rounded-full bg-sky-400/30" />
+            <span className="relative flex h-16 w-16 md:h-24 md:w-24 items-center justify-center rounded-full border border-white/30 bg-white/15 shadow-2xl backdrop-blur-md transition group-hover:scale-110 group-hover:bg-white/25">
+              <Play size={30} className="ml-1 fill-white text-white" />
+            </span>
+          </span>
+          <span className="mt-4 md:mt-6 rounded-full border border-white/15 bg-black/50 px-4 py-1.5 text-xs md:text-sm font-medium text-white backdrop-blur">
+            Guarda la demo · 3:12
+          </span>
+        </button>
+      )}
+    </>
   );
 }
 
@@ -860,14 +913,14 @@ export default function DeliverySystem() {
             <SectionHeader
               eyebrow="Demo"
               title="Guardalo in azione."
-              subtitle="Un tour completo di PizzaTrack: dalla creazione di una consegna alla chiusura della serata."
+              subtitle="Tre minuti per vedere PizzaTrack al lavoro durante una serata reale: ordini, cucina, consegne, rider e cassa."
             />
             <Reveal delay={0.1} className="mt-14">
               <div className="relative rounded-3xl border border-white/10 bg-white/[0.02] p-2 md:p-3">
-                <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#080c17]">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#080c17]">
                   {DEMO_VIDEO_URL ? (
                     /\.(mp4|webm|mov)$/i.test(DEMO_VIDEO_URL) ? (
-                      <video src={DEMO_VIDEO_URL} controls playsInline className="h-full w-full object-cover" />
+                      <DemoVideo src={DEMO_VIDEO_URL} poster={DEMO_VIDEO_POSTER} />
                     ) : (
                       <iframe
                         src={DEMO_VIDEO_URL}

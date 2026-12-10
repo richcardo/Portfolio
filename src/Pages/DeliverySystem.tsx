@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { motion, MotionConfig } from "framer-motion";
 import {
   ArrowRight,
@@ -23,6 +22,7 @@ import {
   X,
 } from "lucide-react";
 
+import { GlassCard, Reveal, SectionHeader } from "../Components/ui";
 import logo from "../../public/WhatsApp Image 2026-04-07 at 8.56.52 AM.jpeg";
 
 /**
@@ -92,73 +92,6 @@ const loyalCustomers = [
 /* -------------------------------------------------------------------------- */
 /*                               Componenti di base                           */
 /* -------------------------------------------------------------------------- */
-
-function Reveal({
-  children,
-  delay = 0,
-  className = "",
-}: {
-  children: ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 32 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-function SectionHeader({
-  eyebrow,
-  title,
-  subtitle,
-  center = true,
-}: {
-  eyebrow: string;
-  title: ReactNode;
-  subtitle?: string;
-  center?: boolean;
-}) {
-  return (
-    <Reveal className={center ? "text-center mx-auto max-w-3xl" : "max-w-xl"}>
-      <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">
-        <span className="h-px w-6 bg-sky-400/60" />
-        {eyebrow}
-      </span>
-      <h2 className="mt-4 text-3xl md:text-5xl font-semibold tracking-tight text-white leading-[1.1]">
-        {title}
-      </h2>
-      {subtitle && (
-        <p className="mt-5 text-base md:text-lg text-slate-400 leading-relaxed">
-          {subtitle}
-        </p>
-      )}
-    </Reveal>
-  );
-}
-
-function GlassCard({
-  children,
-  className = "",
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <div
-      className={`relative rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl shadow-[0_0_0_1px_rgba(255,255,255,0.02),0_20px_60px_-20px_rgba(0,0,0,0.6)] ${className}`}
-    >
-      {children}
-    </div>
-  );
-}
 
 function StatusPill({ status }: { status: DeliveryStatus }) {
   const map = {
@@ -574,7 +507,7 @@ export default function DeliverySystem() {
         </section>
 
         {/* ---------------------------------------------------- FUNZIONALITÀ */}
-        <section id="funzionalita" className="relative border-t border-white/5 py-24 md:py-32 scroll-mt-10">
+        <section id="funzionalita" className="relative border-t border-white/5 py-24 md:py-32 scroll-mt-20">
           <div className="mx-auto max-w-6xl px-6">
             <SectionHeader
               eyebrow="Funzionalità"
@@ -921,7 +854,7 @@ export default function DeliverySystem() {
         </section>
 
         {/* ------------------------------------------------------------ DEMO */}
-        <section id="demo" className="relative border-t border-white/5 py-24 md:py-32 scroll-mt-10">
+        <section id="demo" className="relative border-t border-white/5 py-24 md:py-32 scroll-mt-20">
           <div className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-500/10 blur-[140px]" />
           <div className="relative mx-auto max-w-5xl px-6">
             <SectionHeader

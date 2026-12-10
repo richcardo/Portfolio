@@ -1,77 +1,98 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { Laptop } from "lucide-react";
+import { Link, NavLink } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Code2, Menu, X } from "lucide-react";
+
+const links = [
+  { to: "/", label: "Home" },
+  { to: "/projects", label: "Progetti" },
+  { to: "/delivery-system", label: "PizzaTrack" },
+  { to: "/contact", label: "Contatti" },
+];
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="w-full bg-white shadow-md z-50">
-      <div className="w-full px-3 py-4 flex justify-center gap-5 items-center">
-        {/* Logo */}
-        <div className="flex">
-          <Laptop />
-          <h1 className="text-xl font-bold">Riccardo Dev</h1>
-        </div>
+    <nav className="sticky top-0 z-50 w-full border-b border-white/5 bg-[#05070d]/75 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+        <Link to="/" className="flex items-center gap-2.5" onClick={() => setIsOpen(false)}>
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-linear-to-br from-sky-400 to-indigo-500 text-white shadow-lg shadow-sky-500/20">
+            <Code2 size={17} strokeWidth={2.5} />
+          </span>
+          <span className="text-base font-semibold tracking-tight text-white">Riccardo Dev</span>
+        </Link>
 
-        {/* Desktop Menu */}
-        <ul className="hidden md:flex space-x-8 items-center text-dark">
-          <li>
-            <Link to="/" className="hover:text-blue-500">
-              Home
-            </Link>
-          </li>
-          <li>
-            <Link to="/contact" className="hover:text-blue-500">
-              Contatti
-            </Link>
-          </li>
-          <li>
-            <Link to="/projects" className="hover:text-blue-500">
-              Progetti
-            </Link>
-          </li>
-          <li className="hover:text-blue-500">
-            <Link to="/delivery-system">PizzaTrack</Link>
-          </li>
+        {/* Desktop */}
+        <ul className="hidden md:flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1">
+          {links.map((l) => (
+            <li key={l.to}>
+              <NavLink
+                to={l.to}
+                end={l.to === "/"}
+                className={({ isActive }) =>
+                  `block rounded-full px-4 py-1.5 text-sm transition ${
+                    isActive ? "bg-white/10 text-white" : "text-slate-400 hover:text-white"
+                  }`
+                }
+              >
+                {l.label}
+              </NavLink>
+            </li>
+          ))}
         </ul>
 
-        {/* Hamburger Button */}
+        <Link
+          to="/contact"
+          className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-200"
+        >
+          Contattami
+          <ArrowUpRight size={15} />
+        </Link>
+
+        {/* Mobile toggle */}
         <button
-          className="md:hidden flex flex-col gap-1"
+          type="button"
+          aria-label={isOpen ? "Chiudi menu" : "Apri menu"}
+          aria-expanded={isOpen}
+          className="md:hidden flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-white"
           onClick={() => setIsOpen(!isOpen)}
         >
-          <span className="w-6 h-0.5 bg-black"></span>
-          <span className="w-6 h-0.5 bg-black"></span>
-          <span className="w-6 h-0.5 bg-black"></span>
+          {isOpen ? <X size={18} /> : <Menu size={18} />}
         </button>
       </div>
 
-      {/* Mobile Menu */}
-      {isOpen && (
-        <div className="md:hidden bg-white px-6 pb-6">
-          <ul className="flex flex-col space-y-4">
-            <li>
-              <Link to="/" onClick={() => setIsOpen(false)}>
-                Home
-              </Link>
-            </li>
-            <li>
-              <Link to="/contact" onClick={() => setIsOpen(false)}>
-                Contatti
-              </Link>
-            </li>
-            <li>
-              <Link to="/projects" onClick={() => setIsOpen(false)}>
-                Progetti
-              </Link>
-            </li>
-            <li onClick={() => setIsOpen(false)}>
-              <Link to="/delivery-system">PizzaTrack</Link>
-            </li>
-          </ul>
-        </div>
-      )}
+      {/* Mobile menu */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25 }}
+            className="md:hidden overflow-hidden border-t border-white/5"
+          >
+            <ul className="flex flex-col gap-1 px-6 py-4">
+              {links.map((l) => (
+                <li key={l.to}>
+                  <NavLink
+                    to={l.to}
+                    end={l.to === "/"}
+                    onClick={() => setIsOpen(false)}
+                    className={({ isActive }) =>
+                      `block rounded-lg px-3 py-2.5 text-sm transition ${
+                        isActive ? "bg-white/10 text-white" : "text-slate-400 hover:text-white"
+                      }`
+                    }
+                  >
+                    {l.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }

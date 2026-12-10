@@ -1,19 +1,26 @@
-import { Outlet } from "react-router-dom";
+import { useEffect } from "react";
+import { Outlet, useLocation } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
 import Navbar from "../Components/Navbar";
 import Footer from "../Components/Footer";
 
 export default function Layout() {
-  return (
-    <>
-      <div className="flex flex-col min-h-screen">
-        <Navbar />
+  const { pathname, hash } = useLocation();
 
-        <main className="flex-grow">
+  // Al cambio pagina riparte dall'alto (tranne quando si punta a un'ancora)
+  useEffect(() => {
+    if (!hash) window.scrollTo(0, 0);
+  }, [pathname, hash]);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="flex min-h-screen flex-col bg-[#05070d] text-slate-300 antialiased">
+        <Navbar />
+        <main className="flex-grow overflow-x-hidden">
           <Outlet />
         </main>
-
         <Footer />
       </div>
-    </>
+    </MotionConfig>
   );
 }

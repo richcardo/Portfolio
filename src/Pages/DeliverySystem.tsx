@@ -307,7 +307,7 @@ function DashboardMockup() {
           ))}
         </div>
 
-        <div className="mt-3 grid lg:grid-cols-5 gap-3">
+        <div className="mt-3 grid grid-cols-1 lg:grid-cols-5 gap-3">
           <div className="lg:col-span-3 rounded-xl border border-white/5 bg-white/[0.02]">
             <div className="flex items-center justify-between px-4 py-3 border-b border-white/5">
               <p className="text-xs font-medium text-white">Consegne di stasera</p>
@@ -587,7 +587,7 @@ export default function DeliverySystem() {
 
         {/* ------------------------------------------------------ MAPPA LIVE */}
         <section className="relative border-t border-white/5 py-24 md:py-32">
-          <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 lg:grid-cols-2">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-6 lg:grid-cols-2">
             <div>
               <SectionHeader
                 center={false}
@@ -623,7 +623,7 @@ export default function DeliverySystem() {
         {/* ------------------------------------------------- CASSA AUTOMATICA */}
         <section className="relative border-t border-white/5 py-24 md:py-32">
           <div className="pointer-events-none absolute left-[-200px] top-1/3 h-[400px] w-[400px] rounded-full bg-indigo-500/10 blur-[120px]" />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-6 lg:grid-cols-2">
+          <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-6 lg:grid-cols-2">
             <Reveal className="order-2 lg:order-1">
               <GlassCard className="overflow-hidden">
                 <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
@@ -635,8 +635,51 @@ export default function DeliverySystem() {
                     Quadrata
                   </span>
                 </div>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
+                {/* Mobile: una card per rider */}
+                <ul className="divide-y divide-white/5 sm:hidden">
+                  {settlement.map((s, i) => (
+                    <li key={s.rider} className="px-5 py-4">
+                      <div className="flex items-center justify-between">
+                        <span className="flex items-center gap-2.5 font-medium text-white">
+                          <span className="h-2 w-2 rounded-full" style={{ backgroundColor: riders[i].color }} />
+                          {s.rider}
+                        </span>
+                        <span className="text-xs text-slate-500">{s.deliveries} consegne</span>
+                      </div>
+                      <dl className="mt-3 grid grid-cols-3 gap-2 text-[13px] min-[360px]:text-sm">
+                        <div className="rounded-lg bg-white/[0.03] px-2 py-2 min-[360px]:px-2.5">
+                          <dt className="text-[10px] uppercase tracking-wider text-slate-500">Contanti</dt>
+                          <dd className="mt-0.5 whitespace-nowrap text-emerald-300">€ {s.cash}</dd>
+                        </div>
+                        <div className="rounded-lg bg-white/[0.03] px-2 py-2 min-[360px]:px-2.5">
+                          <dt className="text-[10px] uppercase tracking-wider text-slate-500">POS</dt>
+                          <dd className="mt-0.5 whitespace-nowrap text-violet-300">€ {s.pos}</dd>
+                        </div>
+                        <div className="rounded-lg bg-white/[0.06] px-2 py-2 min-[360px]:px-2.5">
+                          <dt className="text-[10px] uppercase tracking-wider text-slate-500">Totale</dt>
+                          <dd className="mt-0.5 whitespace-nowrap font-semibold text-white">€ {s.total}</dd>
+                        </div>
+                      </dl>
+                    </li>
+                  ))}
+                  <li className="bg-white/[0.03] px-5 py-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <p className="font-medium text-white">Totale serata</p>
+                        <p className="text-xs text-slate-500">34 consegne</p>
+                      </div>
+                      <span className="whitespace-nowrap text-lg font-semibold text-white">€ 974,00</span>
+                    </div>
+                    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+                      <span className="whitespace-nowrap text-emerald-300">Contanti € 453,50</span>
+                      <span className="whitespace-nowrap text-violet-300">POS € 520,50</span>
+                    </div>
+                  </li>
+                </ul>
+
+                {/* Da tablet in su: tabella completa */}
+                <div className="hidden overflow-x-auto sm:block">
+                  <table className="w-full whitespace-nowrap text-sm">
                     <thead>
                       <tr className="text-left text-[11px] uppercase tracking-wider text-slate-500">
                         <th className="px-5 py-3 font-medium">Rider</th>
@@ -709,7 +752,7 @@ export default function DeliverySystem() {
               subtitle="Statistiche sui rider, sulle consegne e sui clienti, per capire come lavora davvero la tua pizzeria."
             />
 
-            <div className="mt-16 grid gap-4 lg:grid-cols-5">
+            <div className="mt-16 grid grid-cols-1 gap-4 lg:grid-cols-5">
               {/* fasce orarie */}
               <Reveal className="lg:col-span-3">
                 <GlassCard className="h-full p-6 md:p-8">
@@ -803,7 +846,7 @@ export default function DeliverySystem() {
         {/* -------------------------------------------- CLIENTI E COUPON */}
         <section className="relative border-t border-white/5 py-24 md:py-32">
           <div className="pointer-events-none absolute right-[-150px] top-1/4 h-[400px] w-[400px] rounded-full bg-orange-500/10 blur-[120px]" />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-6 lg:grid-cols-2">
+          <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-6 lg:grid-cols-2">
             <div>
               <SectionHeader
                 center={false}

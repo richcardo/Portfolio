@@ -1,39 +1,61 @@
+import { Link } from "react-router-dom";
 import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
+import { Code2 } from "lucide-react";
+import { contacts } from "../data/portfolio";
+
+const socials = [
+  { href: contacts.github, label: "GitHub", icon: FaGithub },
+  { href: contacts.linkedin, label: "LinkedIn", icon: FaLinkedin },
+  { href: contacts.instagram, label: "Instagram", icon: FaInstagram },
+];
 
 function Footer() {
   return (
-    <footer className="bg-black text-white py-10">
-      <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
-        <h2 className="text-xl font-bold">Riccardo Dev</h2>
-
-        <div className="flex space-x-6 text-2xl">
-          <a
-            href="https://github.com/richcardo"
-            className="hover:text-gray-400 transition"
-            target="_blank"
-          >
-            <FaGithub />
-          </a>
-
-          <a
-            href="https://www.linkedin.com/in/riccardo-cardia-webdeveloper/"
-            className="hover:text-gray-400 transition"
-            target="_blank"
-          >
-            <FaLinkedin />
-          </a>
-
-          <a
-            href="https://www.instagram.com/riccardocardia1/"
-            className="hover:text-gray-400 transition"
-            target="_blank"
-          >
-            <FaInstagram />
-          </a>
+    <footer className="border-t border-white/5 bg-[#05070d] text-slate-400">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3">
+        <div>
+          <Link to="/" className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-linear-to-br from-sky-400 to-indigo-500 text-white">
+              <Code2 size={17} strokeWidth={2.5} />
+            </span>
+            <span className="text-base font-semibold text-white">Riccardo Dev</span>
+          </Link>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed">
+            Full Stack Web Developer. Web app moderne, gestionali su misura e API scalabili.
+          </p>
         </div>
 
-        <p className="text-sm text-gray-400">
-          © {new Date().getFullYear()} Tutti i diritti riservati
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Navigazione</p>
+          <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
+            <li><Link to="/" className="transition hover:text-white">Home</Link></li>
+            <li><Link to="/projects" className="transition hover:text-white">Progetti</Link></li>
+            <li><Link to="/delivery-system" className="transition hover:text-white">PizzaTrack</Link></li>
+            <li><Link to="/contact" className="transition hover:text-white">Contatti</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Social</p>
+          <div className="mt-4 flex gap-3">
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={s.label}
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-lg text-slate-300 transition hover:border-sky-400/40 hover:text-white"
+              >
+                <s.icon />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="border-t border-white/5">
+        <p className="mx-auto max-w-6xl px-6 py-6 text-xs text-slate-500">
+          © {new Date().getFullYear()} Riccardo Dev · Tutti i diritti riservati
         </p>
       </div>
     </footer>

@@ -1,1 +1,23 @@
 @import "tailwindcss";
+html {
+  background-color: #05070d;
+  color-scheme: dark;
+}
+
+/* Nastro scorrevole delle skill: la lista è duplicata, quindi -50% chiude il loop */
+.marquee {
+  animation: marquee 45s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+}

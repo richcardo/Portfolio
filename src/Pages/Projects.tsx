@@ -1,107 +1,96 @@
-import { Link } from "react-router-dom";
-import photo from "../../public/Screenshot 2026-03-25 220854.png";
-import Delivery from "../../public/Screenshot 2026-04-07 035651.png";
+import { Award, CalendarDays, Clock, ExternalLink } from "lucide-react";
 import ProjectCard from "../Components/ProjectCard";
-import attestato from "../../public/riccardo-cardia-1.png";
 import Slider from "../Components/Slider";
-import javascript from "../../public/javascript.png";
-import html from "../../public/html-5--v1.jpg";
-import bootstrap from "../../public/Bootstrap_logo.svg.png";
-import chatgpt from "../../public/chatgpt.jpg";
-import laravel from "../../public/Laravel.svg.png";
-import nodejs from "../../public/Node.js_logo.svg.png";
-import github from "../../public/Octicons-mark-github.svg.png";
-import tailwind from "../../public/Tailwind_CSS_Logo.svg.png";
-import vscode from "../../public/Visual_Studio_Code_1.35_icon.svg.png";
-import php from "../../public/PHP-logo.svg.png";
-import react from "../../public/React-icon.svg.png";
-import figma from "../../public/5968242.png";
-import postman from "../../public/5968381.png";
-import rehacktor from "../../public/Screenshot 2026-05-06 alle 18.01.40.png";
-import supabase from "../../public/supabase.png";
-import reactjs from "../../public/riccardo-cardia_pages-to-jpg-0001.jpg";
-
-const rehacktorLogos = [
-  javascript,
-  html,
-  chatgpt,
-  nodejs,
-  github,
-  tailwind,
-  vscode,
-  react,
-  figma,
-  postman,
-  supabase,
-];
-
-const toDoListLogos = [
-  javascript,
-  html,
-  chatgpt,
-  nodejs,
-  github,
-  tailwind,
-  vscode,
-  react,
-  figma,
-  postman,
-];
-const deliverySystemLogos = [
-  laravel,
-  bootstrap,
-  php,
-  github,
-  vscode,
-  figma,
-  html,
-  javascript,
-];
+import { GradientText, PageHero, Reveal, SectionHeader } from "../Components/ui";
+import { certifications, projects } from "../data/portfolio";
 
 export default function Projects() {
   return (
-    <div className=" mt-3">
-      <h1 className="text-3xl font-bold ps-5">Progetti</h1>
-      <div className="grid xs:grid-cols-1 md:grid-cols-4 gap-4 px-5 py-5 items-stretch overflow-hidden">
-        <ProjectCard
-          src="https://todo-list-five-plum-14.vercel.app/"
-          photo={photo}
-          title="TodoList"
-          caption="Un'App toDoList che ti permette di aggiungere task e contrassegnarle come già svolte, possibilità di eliminare i task completati e di filtrare i task per tutti, Completati, In Corso."
-          logos={toDoListLogos}
-        />
-        <Link to="/delivery-system">
-          <ProjectCard
-            photo={Delivery}
-            title="PizzaTrack"
-            framework="LARAVEL"
-            css="BOOTSTRAP"
-            caption="Il gestionale per pizzerie che traccia le consegne, calcola i ricavi dei rider e ti fa risparmiare tempo!"
-            logos={deliverySystemLogos}
+    <>
+      <PageHero
+        eyebrow="Portfolio"
+        title={
+          <>
+            Progetti che <GradientText>risolvono problemi reali.</GradientText>
+          </>
+        }
+        subtitle="Gestionali, web app e siti realizzati con React, Laravel e Tailwind CSS: ogni progetto nasce da un'esigenza concreta."
+      />
+
+      {/* -------------------------------------------------------- PROGETTI */}
+      <section className="relative pb-24 md:pb-32">
+        <div className="mx-auto grid max-w-6xl gap-5 px-6 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((p, i) => (
+            <Reveal key={p.title} delay={i * 0.08}>
+              <ProjectCard project={p} />
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------ FORMAZIONE */}
+      <section className="relative border-t border-white/5 py-24 md:py-32">
+        <div className="pointer-events-none absolute left-[-200px] top-1/3 h-[400px] w-[400px] rounded-full bg-indigo-500/10 blur-[120px]" />
+        <div className="relative mx-auto max-w-6xl px-6">
+          <SectionHeader
+            eyebrow="Formazione"
+            title="Certificazioni."
+            subtitle="I percorsi di formazione che hanno costruito le basi del mio lavoro da sviluppatore."
           />
-        </Link>
-        <ProjectCard
-          photo={rehacktor}
-          title="Rehacktor"
-          caption="Sito web per la classificazione dei Giochi. Il sito è stato realizzato con React e Tailwind CSS."
-          logos={rehacktorLogos}
-        />
-      </div>
-      <div className="flex flex-col items-center gap-5 py-10">
-        <h2 className="text-2xl font-bold">Attestato web developer</h2>
-        <img
-          src={attestato}
-          alt="Attestato web developer"
-          className="w-1/2 h-auto"
-        />
-        <h2 className="text-2xl font-bold">Specializzazione ReactJS</h2>
-        <img
-          src={reactjs}
-          alt="specializzazione react js"
-          className="w-1/2 h-auto"
-        />
-      </div>
+
+          <div className="mt-16 grid gap-6 md:grid-cols-2">
+            {certifications.map((c, i) => (
+              <Reveal key={c.title} delay={i * 0.1}>
+                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] transition duration-300 hover:border-sky-400/30">
+                  <a
+                    href={c.image}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="relative m-2 block overflow-hidden rounded-xl border border-white/5"
+                    aria-label={`Apri l'attestato ${c.title}`}
+                  >
+                    <img
+                      src={c.image}
+                      alt={`Attestato ${c.title}`}
+                      className="aspect-[1.414] w-full object-cover transition duration-700 group-hover:scale-[1.03]"
+                    />
+                    <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/60 px-3 py-1 text-[11px] font-medium text-white opacity-0 backdrop-blur transition group-hover:opacity-100">
+                      <ExternalLink size={12} /> Apri
+                    </span>
+                  </a>
+                  <div className="flex flex-1 flex-col px-6 pb-6 pt-4">
+                    <div className="flex items-center gap-2 text-sm text-sky-300">
+                      <Award size={16} />
+                      {c.issuer}
+                    </div>
+                    <h3 className="mt-2 text-xl font-semibold text-white">{c.title}</h3>
+                    <div className="mt-3 flex flex-wrap gap-4 text-xs text-slate-500">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Clock size={13} /> {c.detail}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <CalendarDays size={13} /> {c.date}
+                      </span>
+                    </div>
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                      {c.topics.map((t) => (
+                        <li
+                          key={t}
+                          className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-slate-300"
+                        >
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <Slider />
-    </div>
+    </>
   );
 }

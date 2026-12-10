@@ -24,7 +24,7 @@ import reactCert from "../../public/riccardo-cardia_pages-to-jpg-0001.jpg";
 /* ------------------------------------------------------------------ Contatti */
 
 export const contacts = {
-  email: "cardiariccardo94@gmail.com",
+  email: "cardiariccardo.dev@gmail.com",
   phone: "+39 351 667 9592",
   phoneHref: "tel:+393516679592",
   whatsapp: "https://wa.me/393516679592",

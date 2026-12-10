@@ -54,7 +54,11 @@ function Contact() {
     e.preventDefault();
     setStatus("sending");
 
-    emailjs.send("service_0oda5oj", "template_q3c7svp", form, "NhDMx_jwolRkZa2Uo").then(
+    // Il destinatario reale è quello impostato nel template su EmailJS:
+    // per usare questo valore, nel template imposta "To Email" a {{to_email}}.
+    const params = { ...form, to_email: contacts.email };
+
+    emailjs.send("service_0oda5oj", "template_q3c7svp", params, "NhDMx_jwolRkZa2Uo").then(
       () => {
         setStatus("success");
         setForm(emptyForm);

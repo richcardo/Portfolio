@@ -52,6 +52,8 @@ export default function Projects() {
                     <img
                       src={c.image}
                       alt={`Attestato ${c.title}`}
+                      loading="lazy"
+                      decoding="async"
                       className="aspect-[1.414] w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                     />
                     <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/60 px-3 py-1 text-[11px] font-medium text-white opacity-0 backdrop-blur transition group-hover:opacity-100">

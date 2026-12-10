@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
-import { motion, MotionConfig } from "framer-motion";
+import type { CSSProperties, PointerEvent } from "react";
+import { motion, MotionConfig, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import {
   ArrowRight,
   Banknote,
@@ -15,6 +16,7 @@ import {
   Navigation,
   Play,
   Receipt,
+  RotateCw,
   Sparkles,
   Store,
   Ticket,
@@ -24,6 +26,7 @@ import {
 } from "lucide-react";
 
 import { GlassCard, Reveal, SectionHeader } from "../Components/ui";
+import { Layer, ScrollPerspective, TiltCard } from "../Components/effects3d";
 import logo from "../../public/WhatsApp Image 2026-04-07 at 8.56.52 AM.jpeg";
 
 /**
@@ -139,52 +142,80 @@ function PaymentPill({ payment }: { payment: Payment }) {
 /*                                Mappa live (mock)                           */
 /* -------------------------------------------------------------------------- */
 
-function LiveMap({ showLabels = true, className = "" }: { showLabels?: boolean; className?: string }) {
-  return (
-    <div className={`relative overflow-hidden rounded-xl bg-[#0a1020] ${className}`}>
-      {/* griglia "stradale" */}
-      <div
-        className="absolute inset-0 opacity-[0.35]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(148,163,184,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.12) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
-      />
-      <div className="absolute -left-10 top-1/3 h-40 w-40 rounded-full bg-sky-500/10 blur-3xl" />
-      <div className="absolute right-0 bottom-0 h-40 w-40 rounded-full bg-indigo-500/10 blur-3xl" />
+/** Inclinazione del piano della mappa nella versione 3D (gradi). */
+const MAP_TILT = 38;
 
-      {/* percorsi */}
-      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-        {riders.map((r) => (
-          <polyline
-            key={r.name}
-            points={r.xs.map((x, i) => `${x},${r.ys[i]}`).join(" ")}
-            fill="none"
-            stroke={r.color}
-            strokeOpacity="0.45"
-            strokeWidth="0.6"
-            strokeDasharray="1.5 1.5"
-            vectorEffect="non-scaling-stroke"
-          />
-        ))}
-      </svg>
+function LiveMap({
+  showLabels = true,
+  depth = false,
+  className = "",
+}: {
+  showLabels?: boolean;
+  /** Versione 3D: i marker "stanno in piedi" sopra il piano inclinato */
+  depth?: boolean;
+  className?: string;
+}) {
+  // In 3D ogni marker viene sollevato e controruotato per restare rivolto verso chi guarda
+  const stand = (z: number): CSSProperties | undefined =>
+    depth ? { transform: `translateZ(${z}px) rotateX(-${MAP_TILT}deg)`, transformOrigin: "50% 100%" } : undefined;
+  const keep3d: CSSProperties | undefined = depth ? { transformStyle: "preserve-3d" } : undefined;
+
+  return (
+    <div className={`relative rounded-xl ${depth ? "" : "overflow-hidden"} ${className}`} style={keep3d}>
+      {/* piano della mappa */}
+      <div
+        className={`absolute inset-0 overflow-hidden rounded-xl bg-[#0a1020] ${
+          depth ? "border border-white/10 shadow-[0_60px_120px_-30px_rgba(56,189,248,0.45)]" : ""
+        }`}
+      >
+        <div
+          className="absolute inset-0 opacity-[0.35]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(148,163,184,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.12) 1px, transparent 1px)",
+            backgroundSize: "28px 28px",
+          }}
+        />
+        <div className="absolute -left-10 top-1/3 h-40 w-40 rounded-full bg-sky-500/10 blur-3xl" />
+        <div className="absolute right-0 bottom-0 h-40 w-40 rounded-full bg-indigo-500/10 blur-3xl" />
+
+        {/* percorsi */}
+        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+          {riders.map((r) => (
+            <polyline
+              key={r.name}
+              points={r.xs.map((x, i) => `${x},${r.ys[i]}`).join(" ")}
+              fill="none"
+              stroke={r.color}
+              strokeOpacity={depth ? 0.7 : 0.45}
+              strokeWidth={depth ? 1.4 : 0.6}
+              strokeDasharray="1.5 1.5"
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+        </svg>
+      </div>
 
       {/* destinazioni */}
       {riders.map((r) => (
         <div
           key={`dest-${r.name}`}
           className="absolute -translate-x-1/2 -translate-y-full"
-          style={{ left: `${r.xs[r.xs.length - 1]}%`, top: `${r.ys[r.ys.length - 1]}%` }}
+          style={{ left: `${r.xs[r.xs.length - 1]}%`, top: `${r.ys[r.ys.length - 1]}%`, ...keep3d }}
         >
-          <MapPin size={16} style={{ color: r.color }} fill={r.color} fillOpacity={0.2} />
+          <div style={stand(0)}>
+            <MapPin size={depth ? 22 : 16} style={{ color: r.color }} fill={r.color} fillOpacity={0.25} />
+          </div>
         </div>
       ))}
 
       {/* pizzeria */}
-      <div className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: "50%", top: "52%" }}>
-        <div className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-white text-slate-900 shadow-lg shadow-sky-500/20">
-          <Store size={16} />
+      <div className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: "50%", top: "52%", ...keep3d }}>
+        {depth && <span className="absolute left-1/2 top-full h-2 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-black/70 blur-[4px]" />}
+        <div style={stand(4)}>
+          <div className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-white text-slate-900 shadow-lg shadow-sky-500/20">
+            <Store size={16} />
+          </div>
         </div>
       </div>
 
@@ -193,27 +224,77 @@ function LiveMap({ showLabels = true, className = "" }: { showLabels?: boolean; 
         <motion.div
           key={r.name}
           className="absolute -translate-x-1/2 -translate-y-1/2"
+          style={keep3d}
           initial={{ left: `${r.xs[0]}%`, top: `${r.ys[0]}%` }}
           animate={{ left: r.xs.map((x) => `${x}%`), top: r.ys.map((y) => `${y}%`) }}
           transition={{ duration: r.duration, repeat: Infinity, repeatType: "reverse", ease: "linear" }}
         >
-          <span className="absolute inset-0 -m-2 animate-ping rounded-full opacity-30" style={{ backgroundColor: r.color }} />
-          <span
-            className="relative flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#0a1020] text-[#0a1020]"
-            style={{ backgroundColor: r.color }}
-          >
-            <Bike size={12} strokeWidth={2.5} />
-          </span>
-          {showLabels && (
-            <span className="absolute left-7 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-md border border-white/10 bg-slate-900/90 px-2 py-0.5 text-[10px] font-medium text-white">
-              {r.name}
-            </span>
+          {depth && (
+            <span className="absolute left-1/2 top-1/2 h-2 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-black/70 blur-[3px]" />
           )}
+          <div className="relative" style={stand(14)}>
+            <span className="absolute inset-0 -m-2 animate-ping rounded-full opacity-30" style={{ backgroundColor: r.color }} />
+            <span
+              className="relative flex h-6 w-6 items-center justify-center rounded-full border-2 border-[#0a1020] text-[#0a1020]"
+              style={{ backgroundColor: r.color }}
+            >
+              <Bike size={12} strokeWidth={2.5} />
+            </span>
+            {showLabels && (
+              <span className="absolute left-7 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-md border border-white/10 bg-slate-900/90 px-2 py-0.5 text-[10px] font-medium text-white">
+                {r.name}
+              </span>
+            )}
+          </div>
         </motion.div>
       ))}
 
-      <div className="absolute left-3 top-3 flex items-center gap-2 rounded-full border border-white/10 bg-slate-900/80 px-3 py-1 text-[10px] font-medium text-slate-300 backdrop-blur">
-        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+      {!depth && (
+        <div className="absolute left-3 top-3 flex items-center gap-2 rounded-full border border-white/10 bg-slate-900/80 px-3 py-1 text-[10px] font-medium text-slate-300 backdrop-blur">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          LIVE · 3 rider attivi
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Mappa live su un piano 3D inclinato che ruota leggermente seguendo il mouse. */
+function LiveMap3D() {
+  const reduce = useReducedMotion();
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const sx = useSpring(px, { stiffness: 90, damping: 20 });
+  const sy = useSpring(py, { stiffness: 90, damping: 20 });
+  const rotateX = useTransform(sy, (v) => MAP_TILT - v * 6);
+  const rotateZ = useTransform(sx, (v) => v * 8);
+
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (reduce || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    px.set(((e.clientX - r.left) / r.width) * 2 - 1);
+    py.set(((e.clientY - r.top) / r.height) * 2 - 1);
+  };
+  const onLeave = () => {
+    px.set(0);
+    py.set(0);
+  };
+
+  return (
+    <div
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+      className="relative h-[340px] md:h-[420px]"
+      style={{ perspective: 1300 }}
+    >
+      <motion.div
+        className="absolute inset-x-6 -inset-y-4 md:inset-x-8"
+        style={{ rotateX, rotateZ, transformStyle: "preserve-3d", transformOrigin: "50% 50%" }}
+      >
+        <LiveMap depth className="h-full" />
+      </motion.div>
+      <div className="absolute bottom-0 left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-slate-900/80 px-3 py-1 text-[11px] font-medium text-slate-300 backdrop-blur">
+        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
         LIVE · 3 rider attivi
       </div>
     </div>
@@ -267,6 +348,80 @@ function DemoVideo({ src, poster }: { src: string; poster: string }) {
         </button>
       )}
     </>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                Coupon 3D                                   */
+/* -------------------------------------------------------------------------- */
+
+/** Coupon che si gira in 3D: hover col mouse, tap su touch. */
+function CouponFlip() {
+  const [flipped, setFlipped] = useState(false);
+  const pointerType = useRef("mouse");
+  const face: CSSProperties = { backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" };
+
+  return (
+    <div
+      style={{ perspective: 1000 }}
+      className="cursor-pointer select-none"
+      role="button"
+      tabIndex={0}
+      aria-pressed={flipped}
+      aria-label="Gira il coupon per vedere i dettagli"
+      onPointerDown={(e) => (pointerType.current = e.pointerType)}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setFlipped(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setFlipped(false)}
+      onClick={() => pointerType.current !== "mouse" && setFlipped((v) => !v)}
+      onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setFlipped((v) => !v))}
+    >
+      <motion.div
+        animate={{ rotateY: flipped ? 180 : 0 }}
+        transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}
+        style={{ transformStyle: "preserve-3d" }}
+        className="relative"
+      >
+        {/* fronte */}
+        <div
+          style={face}
+          className="relative overflow-hidden rounded-2xl border border-orange-300/30 bg-linear-to-br from-orange-400 to-rose-500 p-5 text-white shadow-2xl shadow-orange-500/30"
+        >
+          <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-white/20" />
+          <RotateCw size={14} className="absolute right-3 top-3 text-white/80" />
+          <p className="text-[11px] font-medium uppercase tracking-wider text-white/80">Coupon fedeltà</p>
+          <p className="mt-1 text-3xl font-bold">-10%</p>
+          <p className="text-xs text-white/90">sul prossimo ordine</p>
+          <div className="mt-4 flex items-center justify-between border-t border-dashed border-white/40 pt-3">
+            <span className="font-mono text-sm font-semibold tracking-widest">FEDELE10</span>
+            <span className="text-[10px] text-white/80">per Francesca R.</span>
+          </div>
+        </div>
+
+        {/* retro */}
+        <div
+          style={{ ...face, transform: "rotateY(180deg)" }}
+          className="absolute inset-0 flex flex-col justify-between rounded-2xl border border-orange-300/40 bg-[#140d0b] p-5 text-white shadow-2xl shadow-orange-500/20"
+        >
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-sm font-semibold tracking-widest text-orange-300">FEDELE10</span>
+            <Gift size={16} className="text-orange-300" />
+          </div>
+          <dl className="space-y-1.5 text-[11px]">
+            {[
+              ["Cliente", "Francesca R."],
+              ["Ordini", "28"],
+              ["Sconto", "10%"],
+              ["Valido fino al", "31/01"],
+            ].map(([k, v]) => (
+              <div key={k} className="flex justify-between">
+                <dt className="text-white/50">{k}</dt>
+                <dd className="font-medium">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </motion.div>
+    </div>
   );
 }
 
@@ -491,10 +646,44 @@ export default function DeliverySystem() {
             transition={{ duration: 1, delay: 0.4, ease: [0.21, 0.47, 0.32, 0.98] }}
             className="relative mx-auto max-w-5xl px-4 md:px-6 pb-24"
           >
-            <div className="absolute inset-x-10 top-10 bottom-24 rounded-3xl bg-sky-500/20 blur-3xl" />
-            <div className="relative">
-              <DashboardMockup />
-            </div>
+            <ScrollPerspective from={18}>
+              <TiltCard max={5} scale={1} glare={false} perspective={2000}>
+                <div className="absolute inset-x-10 top-10 bottom-0 rounded-3xl bg-sky-500/20 blur-3xl" />
+                <div className="relative">
+                  <DashboardMockup />
+                </div>
+                <Layer z={70} className="pointer-events-none absolute -left-3 top-28 hidden sm:block lg:-left-12">
+                  <motion.div
+                    animate={{ y: [0, -8, 0] }}
+                    transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                    className="flex items-center gap-3 rounded-2xl border border-white/15 bg-slate-900/90 py-2.5 pl-2.5 pr-4 shadow-2xl shadow-black/50 backdrop-blur-xl"
+                  >
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-400/15 text-emerald-300">
+                      <CircleCheck size={16} />
+                    </span>
+                    <span>
+                      <span className="block text-xs font-medium text-white">Consegna #1041 consegnata</span>
+                      <span className="block text-[11px] text-slate-400">Giulia · contanti € 18,00</span>
+                    </span>
+                  </motion.div>
+                </Layer>
+                <Layer z={90} className="pointer-events-none absolute -right-3 bottom-10 hidden sm:block lg:-right-10">
+                  <motion.div
+                    animate={{ y: [0, 8, 0] }}
+                    transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                    className="flex items-center gap-3 rounded-2xl border border-white/15 bg-slate-900/90 py-2.5 pl-2.5 pr-4 shadow-2xl shadow-black/50 backdrop-blur-xl"
+                  >
+                    <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-400/15 text-sky-300">
+                      <Bike size={16} />
+                    </span>
+                    <span>
+                      <span className="block text-xs font-medium text-white">Marco è in consegna</span>
+                      <span className="block text-[11px] text-slate-400">Via Roma 12 · arrivo tra 4 min</span>
+                    </span>
+                  </motion.div>
+                </Layer>
+              </TiltCard>
+            </ScrollPerspective>
           </motion.div>
         </section>
 
@@ -571,14 +760,16 @@ export default function DeliverySystem() {
             <div className="mt-16 grid md:grid-cols-3 gap-4">
               {features.map((f, i) => (
                 <Reveal key={f.title} delay={(i % 3) * 0.08} className={f.className}>
-                  <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-7 transition duration-300 hover:border-sky-400/30 hover:bg-white/[0.04]">
-                    <div className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-sky-500/0 blur-3xl transition duration-500 group-hover:bg-sky-500/15" />
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-linear-to-b from-white/10 to-white/[0.02] text-sky-300">
-                      <f.icon size={20} />
+                  <TiltCard className="h-full" max={7}>
+                    <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-7 transition duration-300 hover:border-sky-400/30 hover:bg-white/[0.04]">
+                      <div className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-sky-500/0 blur-3xl transition duration-500 group-hover:bg-sky-500/15" />
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-linear-to-b from-white/10 to-white/[0.02] text-sky-300">
+                        <f.icon size={20} />
+                      </div>
+                      <h3 className="mt-6 text-lg font-semibold text-white">{f.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-400">{f.text}</p>
                     </div>
-                    <h3 className="mt-6 text-lg font-semibold text-white">{f.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-400">{f.text}</p>
-                  </div>
+                  </TiltCard>
                 </Reveal>
               ))}
             </div>
@@ -613,9 +804,7 @@ export default function DeliverySystem() {
               </Reveal>
             </div>
             <Reveal delay={0.15}>
-              <GlassCard className="p-3">
-                <LiveMap className="h-[380px] md:h-[440px]" />
-              </GlassCard>
+              <LiveMap3D />
             </Reveal>
           </div>
         </section>
@@ -625,6 +814,7 @@ export default function DeliverySystem() {
           <div className="pointer-events-none absolute left-[-200px] top-1/3 h-[400px] w-[400px] rounded-full bg-indigo-500/10 blur-[120px]" />
           <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 px-6 lg:grid-cols-2">
             <Reveal className="order-2 lg:order-1">
+              <TiltCard max={4} scale={1.01}>
               <GlassCard className="overflow-hidden">
                 <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
                   <div>
@@ -717,6 +907,7 @@ export default function DeliverySystem() {
                   </table>
                 </div>
               </GlassCard>
+              </TiltCard>
             </Reveal>
             <div className="order-1 lg:order-2">
               <SectionHeader
@@ -905,16 +1096,7 @@ export default function DeliverySystem() {
                   transition={{ duration: 0.7, delay: 0.4 }}
                   className="absolute -bottom-16 right-2 md:-right-8 w-60"
                 >
-                  <div className="relative overflow-hidden rounded-2xl border border-orange-300/30 bg-linear-to-br from-orange-400 to-rose-500 p-5 text-white shadow-2xl shadow-orange-500/30">
-                    <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-white/20" />
-                    <p className="text-[11px] font-medium uppercase tracking-wider text-white/80">Coupon fedeltà</p>
-                    <p className="mt-1 text-3xl font-bold">-10%</p>
-                    <p className="text-xs text-white/90">sul prossimo ordine</p>
-                    <div className="mt-4 flex items-center justify-between border-t border-dashed border-white/40 pt-3">
-                      <span className="font-mono text-sm font-semibold tracking-widest">FEDELE10</span>
-                      <span className="text-[10px] text-white/80">per Francesca R.</span>
-                    </div>
-                  </div>
+                  <CouponFlip />
                 </motion.div>
               </div>
             </Reveal>
@@ -933,6 +1115,7 @@ export default function DeliverySystem() {
               <div className="pointer-events-none absolute left-0 right-0 top-[38px] hidden h-px bg-linear-to-r from-transparent via-sky-400/30 to-transparent md:block" />
               {steps.map((s, i) => (
                 <Reveal key={s.title} delay={i * 0.1}>
+                  <TiltCard className="h-full" max={8}>
                   <div className="relative h-full rounded-2xl border border-white/10 bg-[#070a12] p-6">
                     <div className="flex items-center justify-between">
                       <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-400/10 text-sky-300 ring-1 ring-inset ring-sky-400/20">
@@ -943,6 +1126,7 @@ export default function DeliverySystem() {
                     <h3 className="mt-6 font-semibold text-white">{s.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-400">{s.text}</p>
                   </div>
+                  </TiltCard>
                 </Reveal>
               ))}
             </div>

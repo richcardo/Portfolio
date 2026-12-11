@@ -5,7 +5,7 @@ import { contacts } from "../data/portfolio";
 import { GlassCard, GradientText, GridBackground } from "./ui";
 
 /** Finto editor di codice mostrato a destra dell'hero. */
-function CodeWindow() {
+export function CodeWindow() {
   const k = "text-violet-300"; // keyword
   const p = "text-sky-300"; // property
   const s = "text-emerald-300"; // string
@@ -68,7 +68,8 @@ function Hero() {
         <div className="text-center lg:text-left">
           <motion.span
             initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-sm text-slate-300 backdrop-blur"
           >
@@ -81,7 +82,8 @@ function Hero() {
 
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
             className="mt-8 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight text-white leading-[1.05]"
           >
@@ -90,7 +92,8 @@ function Hero() {
 
           <motion.p
             initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="mx-auto lg:mx-0 mt-6 max-w-xl text-lg text-slate-400 leading-relaxed"
           >
@@ -100,7 +103,8 @@ function Hero() {
 
           <motion.div
             initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
             className="mt-10 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3"
           >
@@ -125,7 +129,8 @@ function Hero() {
 
         <motion.div
           initial={{ opacity: 0, y: 40, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1, delay: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
           className="relative"
         >

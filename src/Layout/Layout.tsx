@@ -16,7 +16,8 @@ export default function Layout() {
     <MotionConfig reducedMotion="user">
       <div className="flex min-h-screen flex-col bg-[#05070d] text-slate-300 antialiased">
         <Navbar />
-        <main className="flex-grow overflow-x-hidden">
+        {/* overflow-x-clip (non hidden) per non rompere gli elementi sticky */}
+        <main className="flex-grow overflow-x-clip">
           <Outlet />
         </main>
         <Footer />

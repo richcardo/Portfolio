@@ -97,8 +97,8 @@ function Hero() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="mx-auto lg:mx-0 mt-6 max-w-xl text-lg text-slate-400 leading-relaxed"
           >
-            Sono <span className="font-medium text-white">Riccardo Cardia</span>, sviluppatore Full Stack specializzato
-            in React, Laravel, Tailwind CSS e Bootstrap per la creazione di web app moderne e API scalabili.
+            Sono <span className="font-medium text-white">Riccardo Cardia</span>, sviluppatore Full Stack a Cagliari,
+            specializzato in React, Laravel, Tailwind CSS e Bootstrap per la creazione di web app moderne e API scalabili.
           </motion.p>
 
           <motion.div

@@ -18,6 +18,7 @@ import todoListShot from "../../public/Screenshot 2026-03-25 220854.png";
 import pizzaTrackLogo from "../../public/WhatsApp Image 2026-04-07 at 8.56.52 AM.jpeg";
 import rehacktorShot from "../../public/rehacktor-preview.jpg";
 
+import { profileLinks } from "./seo";
 import fullStackCert from "../../public/riccardo-cardia-1.png";
 import reactCert from "../../public/riccardo-cardia_pages-to-jpg-0001.jpg";
 
@@ -28,9 +29,7 @@ export const contacts = {
   phone: "+39 351 667 9592",
   phoneHref: "tel:+393516679592",
   whatsapp: "https://wa.me/393516679592",
-  github: "https://github.com/richcardo",
-  linkedin: "https://www.linkedin.com/in/riccardo-cardia-webdeveloper/",
-  instagram: "https://www.instagram.com/riccardocardia1/",
+  ...profileLinks,
 };
 
 /* -------------------------------------------------------------------- Skills */

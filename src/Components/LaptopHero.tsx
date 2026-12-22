@@ -110,8 +110,8 @@ function HeroScreen({ asHeading }: { asHeading: boolean }) {
           </Title>
 
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-400">
-            Sono <span className="font-medium text-white">Riccardo Cardia</span>, sviluppatore Full Stack specializzato
-            in React, Laravel, Tailwind CSS e Bootstrap per la creazione di web app moderne e API scalabili.
+            Sono <span className="font-medium text-white">Riccardo Cardia</span>, sviluppatore Full Stack a Cagliari,
+            specializzato in React, Laravel, Tailwind CSS e Bootstrap per la creazione di web app moderne e API scalabili.
           </p>
 
           <div className="mt-10 flex items-center gap-3">

@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import Navbar from "../Components/Navbar";
 import Footer from "../Components/Footer";
+import { SITE_URL, findPageSeo } from "../data/seo";
 
 export default function Layout() {
   const { pathname, hash } = useLocation();
@@ -11,6 +12,14 @@ export default function Layout() {
   useEffect(() => {
     if (!hash) window.scrollTo(0, 0);
   }, [pathname, hash]);
+
+  // Il browser non ricarica l'HTML quando si cambia pagina: titolo, descrizione e canonical vanno aggiornati qui
+  useEffect(() => {
+    const page = findPageSeo(pathname);
+    document.title = page.title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", page.description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", SITE_URL + page.path);
+  }, [pathname]);
 
   return (
     <MotionConfig reducedMotion="user">

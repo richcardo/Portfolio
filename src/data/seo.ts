@@ -1,0 +1,58 @@
+/**
+ * Dati che Google e i social leggono per ogni pagina.
+ * Usati in due punti: vite.config.ts li scrive nei file HTML durante la build,
+ * Layout.tsx aggiorna titolo e descrizione quando si cambia pagina nel browser.
+ */
+
+/** Indirizzo pubblico del sito, senza barra finale. Con "www" perché Vercel reindirizza lì il dominio senza "www". */
+export const SITE_URL = "https://www.cardiariccardodev.app";
+
+/** Profili pubblici: mostrati nel sito e comunicati a Google come profili della stessa persona. */
+export const profileLinks = {
+  github: "https://github.com/richcardo",
+  linkedin: "https://www.linkedin.com/in/riccardo-cardia-webdeveloper/",
+  instagram: "https://www.instagram.com/riccardocardia1/",
+};
+
+export type PageSeo = { path: string; title: string; description: string };
+
+/** Pagine da far indicizzare: sono anche quelle elencate in sitemap.xml. */
+export const pages: PageSeo[] = [
+  {
+    path: "/",
+    title: "Riccardo Cardia · Sviluppatore web a Cagliari",
+    description:
+      "Riccardo Cardia, sviluppatore web full stack a Cagliari, in Sardegna: siti web, gestionali su misura e API con React e Laravel. Parliamo del tuo progetto.",
+  },
+  {
+    path: "/projects",
+    title: "Progetti e certificazioni · Riccardo Cardia",
+    description:
+      "I progetti di Riccardo Cardia: gestionali, web app e siti realizzati con React, Laravel e Tailwind CSS, con le certificazioni da sviluppatore web.",
+  },
+  {
+    path: "/delivery-system",
+    title: "PizzaTrack: gestionale consegne per pizzerie",
+    description:
+      "PizzaTrack è il gestionale per pizzerie che traccia le consegne in tempo reale, calcola gli incassi di ogni rider e mostra statistiche su clienti e orari.",
+  },
+  {
+    path: "/contact",
+    title: "Contatti · Sviluppatore web a Cagliari",
+    description:
+      "Hai un sito da rinnovare o un gestionale da realizzare? Contatta Riccardo Cardia, sviluppatore web a Cagliari, via email, telefono o WhatsApp.",
+  },
+];
+
+/** Usata per gli indirizzi che non esistono: non compare nella sitemap. */
+export const notFoundPage: PageSeo = {
+  path: "/404",
+  title: "Pagina non trovata · Riccardo Cardia",
+  description: "La pagina che cerchi non esiste.",
+};
+
+/** Cerca la pagina ignorando l'eventuale barra finale dell'indirizzo. */
+export function findPageSeo(pathname: string): PageSeo {
+  const path = pathname.replace(/\/+$/, "") || "/";
+  return pages.find((p) => p.path === path) ?? notFoundPage;
+}

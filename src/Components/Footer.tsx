@@ -21,7 +21,7 @@ function Footer() {
             <span className="text-base font-semibold text-white">Riccardo Dev</span>
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed">
-            Full Stack Web Developer. Web app moderne, gestionali su misura e API scalabili.
+            Full Stack Web Developer a Cagliari, in Sardegna. Web app moderne, gestionali su misura e API scalabili.
           </p>
         </div>
 

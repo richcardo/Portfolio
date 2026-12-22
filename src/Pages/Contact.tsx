@@ -76,7 +76,7 @@ function Contact() {
             Parliamo del tuo <GradientText>progetto.</GradientText>
           </>
         }
-        subtitle="Hai un'idea, un gestionale da realizzare o un sito da rinnovare? Scrivimi: ti rispondo il prima possibile."
+        subtitle="Hai un'idea, un gestionale da realizzare o un sito da rinnovare? Lavoro a Cagliari, in Sardegna. Scrivimi: ti rispondo il prima possibile."
       />
 
       <section id="contact" className="relative pb-24 md:pb-32">

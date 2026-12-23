@@ -1,4 +1,13 @@
 @import "tailwindcss";
+
+/* La hero della Home resta ferma durante lo scroll solo se la finestra è larga almeno 1024px e alta
+   almeno 640px (altrimenti il contenuto verrebbe tagliato) e l'utente non ha ridotto le animazioni. */
+@custom-variant hero-sticky {
+  @media (min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
 html {
   background-color: #05070d;
   color-scheme: dark;

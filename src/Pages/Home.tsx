@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, LayoutTemplate, MessageCircle, Server, Workflow } from "lucide-react";
-import LaptopHero from "../Components/LaptopHero";
+import Hero from "../Components/Hero";
 import Slider from "../Components/Slider";
 import ProjectCard from "../Components/ProjectCard";
 import { Reveal, SectionHeader } from "../Components/ui";
@@ -31,7 +31,7 @@ const services = [
 export default function Home() {
   return (
     <>
-      <LaptopHero />
+      <Hero />
 
       <Slider />
 

@@ -5,6 +5,8 @@ import { ArrowUpRight, Code2, Menu, X } from "lucide-react";
 
 const links = [
   { to: "/", label: "Home" },
+  { to: "/gestionali-su-misura-cagliari", label: "Gestionali" },
+  { to: "/siti-web-ristoranti-cagliari", label: "Siti per ristoranti" },
   { to: "/projects", label: "Progetti" },
   { to: "/delivery-system", label: "PizzaTrack" },
   { to: "/contact", label: "Contatti" },
@@ -24,7 +26,7 @@ function Navbar() {
         </Link>
 
         {/* Desktop */}
-        <ul className="hidden md:flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1">
+        <ul className="hidden lg:flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1">
           {links.map((l) => (
             <li key={l.to}>
               <NavLink
@@ -44,7 +46,7 @@ function Navbar() {
 
         <Link
           to="/contact"
-          className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-200"
+          className="hidden lg:inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-200"
         >
           Contattami
           <ArrowUpRight size={15} />
@@ -55,7 +57,7 @@ function Navbar() {
           type="button"
           aria-label={isOpen ? "Chiudi menu" : "Apri menu"}
           aria-expanded={isOpen}
-          className="md:hidden flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-white"
+          className="lg:hidden flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-white"
           onClick={() => setIsOpen(!isOpen)}
         >
           {isOpen ? <X size={18} /> : <Menu size={18} />}
@@ -70,7 +72,7 @@ function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="md:hidden overflow-hidden border-t border-white/5"
+            className="lg:hidden overflow-hidden border-t border-white/5"
           >
             <ul className="flex flex-col gap-1 px-6 py-4">
               {links.map((l) => (

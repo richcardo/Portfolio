@@ -1,31 +1,33 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, LayoutTemplate, MessageCircle, Server, Workflow } from "lucide-react";
+import { ArrowRight, ClipboardList, MessageCircle, ShoppingCart, Store } from "lucide-react";
 import Hero from "../Components/Hero";
-import Slider from "../Components/Slider";
 import ProjectCard from "../Components/ProjectCard";
 import { Reveal, SectionHeader } from "../Components/ui";
-import { contacts } from "../data/portfolio";
+import { contacts, skills } from "../data/portfolio";
 import { projects } from "../data/projects";
 import pizzaTrackLogo from "../assets/projects/pizzatrack-logo.webp";
 
 const services = [
   {
-    icon: LayoutTemplate,
-    title: "Frontend",
-    text: "Interfacce moderne, responsive e animate, costruite con React, Tailwind CSS e Bootstrap.",
-    stack: ["React", "JavaScript", "Tailwind CSS", "Bootstrap"],
+    icon: Store,
+    title: "Siti web per attività locali",
+    audience: "Per negozi, locali, studi e artigiani.",
+    text: "Chi ti cerca su Google trova orari vecchi, o non ti trova. Con un sito tuo vede subito cosa fai, dove sei e come contattarti.",
+    link: { to: "/siti-web-ristoranti-cagliari", label: "Vedi i siti per ristoranti" },
   },
   {
-    icon: Server,
-    title: "Backend & API",
-    text: "Gestionali, API e logica di business solide e scalabili con Laravel, PHP e Node.js.",
-    stack: ["Laravel", "PHP", "Node.js", "Supabase"],
+    icon: ClipboardList,
+    title: "Gestionali su misura",
+    audience: "Per chi lavora ancora con carta, Excel o WhatsApp.",
+    text: "Ordini, clienti e incassi sono sparsi tra quaderni e chat. Li metto in un unico programma, costruito su come lavori tu.",
+    link: { to: "/gestionali-su-misura-cagliari", label: "Scopri i gestionali" },
   },
   {
-    icon: Workflow,
-    title: "Workflow",
-    text: "Dal design al deploy: prototipi in Figma, versionamento su GitHub e test delle API con Postman.",
-    stack: ["Figma", "GitHub", "Postman", "Metodologie Agili"],
+    icon: ShoppingCart,
+    title: "E-commerce",
+    audience: "Per chi vende in negozio e vuole vendere anche online.",
+    text: "Rispondi a un messaggio alla volta per dire prezzi e disponibilità. Con un negozio online il cliente sceglie, paga e ordina da solo.",
+    link: { to: "/projects/velluto", label: "Guarda un progetto dimostrativo" },
   },
 ];
 
@@ -34,37 +36,33 @@ export default function Home() {
     <>
       <Hero />
 
-      <Slider />
-
       {/* ---------------------------------------------------- COSA FACCIO */}
       <section className="relative border-t border-white/5 py-24 md:py-32">
         <div className="mx-auto max-w-6xl px-6">
           <SectionHeader
             eyebrow="Cosa faccio"
-            title="Dall'interfaccia al database."
-            subtitle="Seguo un progetto in ogni sua parte: l'esperienza utente, la logica lato server e gli strumenti per lavorare in modo ordinato."
+            title="Di cosa ha bisogno la tua attività?"
+            subtitle="Farti trovare, lavorare con più ordine o vendere online: parti dal problema che vuoi risolvere."
           />
           <div className="mt-16 grid gap-4 md:grid-cols-3">
             {services.map((s, i) => (
               <Reveal key={s.title} delay={i * 0.08}>
-                <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-7 transition duration-300 hover:border-sky-400/30 hover:bg-white/[0.04]">
+                <Link
+                  to={s.link.to}
+                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-7 transition duration-300 hover:border-sky-400/30 hover:bg-white/[0.04]"
+                >
                   <div className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-sky-500/0 blur-3xl transition duration-500 group-hover:bg-sky-500/15" />
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-linear-to-b from-white/10 to-white/[0.02] text-sky-300">
                     <s.icon size={20} />
                   </div>
                   <h3 className="mt-6 text-lg font-semibold text-white">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-400">{s.text}</p>
-                  <ul className="mt-6 flex flex-wrap gap-2">
-                    {s.stack.map((t) => (
-                      <li
-                        key={t}
-                        className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-slate-300"
-                      >
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                  <p className="mt-2 text-sm font-medium leading-relaxed text-slate-200">{s.audience}</p>
+                  <p className="mb-6 mt-2 text-sm leading-relaxed text-slate-400">{s.text}</p>
+                  <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-sky-300">
+                    {s.link.label}
+                    <ArrowRight size={16} className="transition group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
               </Reveal>
             ))}
           </div>
@@ -140,6 +138,23 @@ export default function Home() {
               </div>
             </Link>
           </Reveal>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------ TECNOLOGIE */}
+      <section className="relative border-t border-white/5 py-12">
+        <div className="mx-auto max-w-6xl px-6 text-center">
+          <h2 className="text-sm font-medium text-slate-400">Le tecnologie che uso</h2>
+          <ul className="mt-5 flex flex-wrap justify-center gap-2">
+            {skills.map((skill) => (
+              <li
+                key={skill.name}
+                className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-slate-300"
+              >
+                {skill.name}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

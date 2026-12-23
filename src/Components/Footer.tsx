@@ -12,7 +12,7 @@ const socials = [
 function Footer() {
   return (
     <footer className="border-t border-white/5 bg-[#05070d] text-slate-400">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <Link to="/" className="flex items-center gap-2.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-linear-to-br from-sky-400 to-indigo-500 text-white">
@@ -21,8 +21,16 @@ function Footer() {
             <span className="text-base font-semibold text-white">Riccardo Dev</span>
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed">
-            Full Stack Web Developer a Cagliari, in Sardegna. Web app moderne, gestionali su misura e API scalabili.
+            Sviluppatore web a Cagliari, in Sardegna. Siti, e-commerce e gestionali su misura per le attività locali.
           </p>
+        </div>
+
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Servizi</p>
+          <ul className="mt-4 space-y-2 text-sm">
+            <li><Link to="/gestionali-su-misura-cagliari" className="transition hover:text-white">Gestionali su misura</Link></li>
+            <li><Link to="/siti-web-ristoranti-cagliari" className="transition hover:text-white">Siti web per ristoranti</Link></li>
+          </ul>
         </div>
 
         <div>

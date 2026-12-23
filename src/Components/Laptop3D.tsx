@@ -15,17 +15,16 @@ function CodeOnScreen() {
         <span className="h-[7px] w-[7px] rounded-full bg-red-400/70" />
         <span className="h-[7px] w-[7px] rounded-full bg-amber-400/70" />
         <span className="h-[7px] w-[7px] rounded-full bg-emerald-400/70" />
-        <span className="ml-2">developer.ts</span>
+        <span className="ml-2">riccardo.ts</span>
       </div>
       <pre className="mt-3 text-left font-mono text-[11px] leading-5 text-slate-300">
-        <span className={k}>const</span> developer = {"{"}
-        {"\n  "}<span className={p}>name</span>: <span className={s}>"Riccardo Cardia"</span>,
-        {"\n  "}<span className={p}>role</span>: <span className={s}>"Full Stack Web Developer"</span>,
-        {"\n  "}<span className={p}>frontend</span>: [<span className={s}>"React"</span>,{" "}
-        <span className={s}>"Tailwind"</span>, <span className={s}>"Bootstrap"</span>],
-        {"\n  "}<span className={p}>backend</span>: [<span className={s}>"Laravel"</span>,{" "}
-        <span className={s}>"PHP"</span>, <span className={s}>"Node.js"</span>],
-        {"\n  "}<span className={p}>focus</span>: <span className={s}>"web app & API scalabili"</span>,
+        <span className={k}>const</span> riccardo = {"{"}
+        {"\n  "}<span className={p}>nome</span>: <span className={s}>"Riccardo Cardia"</span>,
+        {"\n  "}<span className={p}>lavoro</span>: <span className={s}>"Sviluppatore web"</span>,
+        {"\n  "}<span className={p}>zona</span>: <span className={s}>"Cagliari"</span>,
+        {"\n  "}<span className={p}>realizzo</span>: [<span className={s}>"siti"</span>,{" "}
+        <span className={s}>"e-commerce"</span>, <span className={s}>"gestionali"</span>],
+        {"\n  "}<span className={p}>per</span>: <span className={s}>"la tua attività"</span>,
         {"\n};"}
       </pre>
     </>

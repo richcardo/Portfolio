@@ -44,7 +44,7 @@ function CardLink({ project }: { project: Project }) {
   if (link.type === "page")
     return (
       <Link to={link.to} className={className}>
-        Scopri {title}
+        {link.text ?? `Scopri ${title}`}
         <ArrowRight size={15} className="transition group-hover:translate-x-0.5" />
       </Link>
     );

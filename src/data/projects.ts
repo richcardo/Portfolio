@@ -1,4 +1,26 @@
+import pasticceriaCart from "../assets/projects/pasticceria-carrello-1440.webp";
+import pasticceriaCartSmall from "../assets/projects/pasticceria-carrello-720.webp";
+import pasticceriaCatalog from "../assets/projects/pasticceria-catalogo-1440.webp";
+import pasticceriaCatalogSmall from "../assets/projects/pasticceria-catalogo-720.webp";
+import pasticceriaConfirmation from "../assets/projects/pasticceria-conferma-1440.webp";
+import pasticceriaConfirmationSmall from "../assets/projects/pasticceria-conferma-720.webp";
+import pasticceriaHome from "../assets/projects/pasticceria-home-1440.webp";
+import pasticceriaHomeSmall from "../assets/projects/pasticceria-home-720.webp";
+import pasticceriaRequest from "../assets/projects/pasticceria-prenotazioni-1440.webp";
+import pasticceriaRequestSmall from "../assets/projects/pasticceria-prenotazioni-720.webp";
+import pasticceriaPickup from "../assets/projects/pasticceria-ritiro-1440.webp";
+import pasticceriaPickupSmall from "../assets/projects/pasticceria-ritiro-720.webp";
 import pizzaTrackLogo from "../assets/projects/pizzatrack-logo.webp";
+import pizzeriaGallery from "../assets/projects/pizzeria-gallery-1440.webp";
+import pizzeriaGallerySmall from "../assets/projects/pizzeria-gallery-720.webp";
+import pizzeriaHome from "../assets/projects/pizzeria-home-1440.webp";
+import pizzeriaHomeSmall from "../assets/projects/pizzeria-home-720.webp";
+import pizzeriaMenuList from "../assets/projects/pizzeria-listino-1440.webp";
+import pizzeriaMenuListSmall from "../assets/projects/pizzeria-listino-720.webp";
+import pizzeriaMenu3d from "../assets/projects/pizzeria-menu3d-1440.webp";
+import pizzeriaMenu3dSmall from "../assets/projects/pizzeria-menu3d-720.webp";
+import pizzeriaPopular from "../assets/projects/pizzeria-popolari-1440.webp";
+import pizzeriaPopularSmall from "../assets/projects/pizzeria-popolari-720.webp";
 import rehacktorHome from "../assets/projects/rehacktor-home-1440.webp";
 import rehacktorHomeSmall from "../assets/projects/rehacktor-home-720.webp";
 import vellutoCart from "../assets/projects/velluto-carrello-1440.webp";
@@ -38,8 +60,8 @@ export type ProjectImage = {
 };
 
 export type ProjectLink =
-  /** Pagina di questo sito */
-  | { type: "page"; to: string }
+  /** Pagina di questo sito. Senza `text` il pulsante mostra "Scopri <titolo>". */
+  | { type: "page"; to: string; text?: string }
   /** Progetto online */
   | { type: "website"; href: string }
   /** Codice sorgente pubblico */
@@ -78,8 +100,8 @@ export type Project = {
   detail?: ProjectDetail;
 };
 
-/** Screenshot di Velluto: tutti 1440x900, con una versione da 720px. */
-const vellutoShot = (src: string, smallSrc: string, alt: string): ProjectImage => ({
+/** Screenshot di 1440x900 pixel, con una versione larga 720px. */
+const screenshot1440x900 = (src: string, smallSrc: string, alt: string): ProjectImage => ({
   src,
   smallSrc,
   width: 1440,
@@ -87,7 +109,7 @@ const vellutoShot = (src: string, smallSrc: string, alt: string): ProjectImage =
   alt,
 });
 
-const vellutoHomeImage = vellutoShot(
+const vellutoHomeImage = screenshot1440x900(
   vellutoHome,
   vellutoHomeSmall,
   "Home di Velluto: un rossetto rosso aperto accanto al titolo «Colore intenso, fino a 8 ore»",
@@ -105,6 +127,200 @@ export const projects: Project[] = [
     tags: ["Laravel", "Bootstrap"],
     logos: ["Laravel", "PHP", "Bootstrap", "JavaScript", "HTML5", "GitHub", "Figma", "VS Code"],
     link: { type: "page", to: "/delivery-system" },
+  },
+  {
+    slug: "sito-pizzeria",
+    title: "Sito per pizzeria",
+    label: "Concept",
+    description:
+      "Chi ha fame sfoglia il menù con le pizze in 3D, vede subito prezzi e orari e chiama per ordinare. È il sito di una pizzeria d'asporto, con account e galleria di foto.",
+    image: screenshot1440x900(
+      pizzeriaHome,
+      pizzeriaHomeSmall,
+      "Home del sito per pizzeria: una pizza in 3D circondata dagli ingredienti, con i pulsanti per aprire il menù e chiamare",
+    ),
+    tags: ["React", "Laravel", "Three.js"],
+    logos: ["React", "Laravel", "PHP", "JavaScript", "GitHub"],
+    link: { type: "page", to: "/projects/sito-pizzeria", text: "Scopri il sito della pizzeria" },
+    detail: {
+      intro:
+        "Un sito per una pizzeria d'asporto: il cliente guarda le pizze una per una, sceglie la misura e chiama per ordinare.",
+      note: "È un concept, cioè una proposta di sito. Nome, logo e contatti nelle immagini sono generici, mentre voti e foto della galleria sono di esempio.",
+      problem: [
+        "Il menù di una pizzeria spesso è un volantino di carta o una foto sui social. Dal telefono si legge male, e chi non conosce il locale non sa com'è fatta una pizza finché non la ordina.",
+        "Chi vuole ordinare cerca anche altre risposte: se la pizzeria è aperta adesso, quanto costa la pizza gigante, a che numero chiamare.",
+      ],
+      solution: [
+        "Il sito mostra ogni pizza in 3D, con ingredienti e prezzi delle due misure. In alto si legge se la pizzeria è aperta in quel momento, e il pulsante per chiamare è sempre visibile.",
+        "Chi si registra salva le pizze preferite e vota quelle che ama di più: chi è indeciso parte dalla classifica. La pizzeria pubblica le sue foto da un'area riservata.",
+      ],
+      features: [
+        {
+          title: "Menù in 3D",
+          text: "Si passa da una pizza all'altra con le frecce o con un dito, e si trascina la pizza per girarla.",
+        },
+        {
+          title: "Listino completo",
+          text: "Tutte le pizze divise per categoria, con ingredienti e prezzo della misura normale e gigante.",
+        },
+        {
+          title: "Aperto o chiuso",
+          text: "Il sito controlla l'ora e scrive se la pizzeria è aperta, quando chiude o quando riapre.",
+        },
+        {
+          title: "Pizze più popolari",
+          text: "I clienti registrati mettono un cuore alle pizze che amano. I cuori formano la classifica.",
+        },
+        {
+          title: "Galleria di foto",
+          text: "Le foto delle pizze scorrono come su un social. Chi è registrato può mettere like e commentare.",
+        },
+        {
+          title: "Area riservata",
+          text: "La pizzeria carica le foto, scrive i testi e decide quali pubblicare o ritirare.",
+        },
+      ],
+      technologies: [
+        { name: "React", purpose: "le pagine del sito" },
+        { name: "Three.js", purpose: "le pizze in 3D" },
+        { name: "Laravel", purpose: "account, voti, commenti e foto" },
+      ],
+      screenshots: [
+        {
+          image: screenshot1440x900(
+            pizzeriaMenu3d,
+            pizzeriaMenu3dSmall,
+            "Menù 3D con la pizza Diavola su un tagliere, gli ingredienti e i prezzi della misura normale e gigante",
+          ),
+          caption: "Il menù in 3D, con ingredienti e prezzi",
+        },
+        {
+          image: screenshot1440x900(
+            pizzeriaMenuList,
+            pizzeriaMenuListSmall,
+            "Listino con pizze classiche, bianche e calzoni, ognuna con ingredienti e due prezzi",
+          ),
+          caption: "Il listino, diviso per categoria",
+        },
+        {
+          image: screenshot1440x900(
+            pizzeriaPopular,
+            pizzeriaPopularSmall,
+            "Classifica delle pizze più popolari con Margherita, Diavola e Friarielli ai primi tre posti",
+          ),
+          caption: "La classifica, con i cuori dei clienti registrati",
+        },
+        {
+          image: screenshot1440x900(
+            pizzeriaGallery,
+            pizzeriaGallerySmall,
+            "Galleria di foto dentro un tablet, con il profilo della pizzeria e la foto ravvicinata di una pizza",
+          ),
+          caption: "La galleria, con le foto delle pizze",
+        },
+      ],
+    },
+  },
+  {
+    slug: "sito-pasticceria",
+    title: "Sito per pasticceria",
+    label: "Concept",
+    description:
+      "Il cliente ordina dolci e torte dal sito e sceglie giorno e ora in cui passare a ritirarli. È il negozio online di una pasticceria artigianale, con richieste per torte su misura.",
+    image: screenshot1440x900(
+      pasticceriaHome,
+      pasticceriaHomeSmall,
+      "Home del sito per pasticceria: una torta al cioccolato su un'alzata, su sfondo a righe bordeaux e crema",
+    ),
+    tags: ["React"],
+    logos: ["React", "JavaScript", "HTML5", "GitHub"],
+    link: { type: "page", to: "/projects/sito-pasticceria", text: "Scopri il sito della pasticceria" },
+    detail: {
+      intro:
+        "Un sito per una pasticceria artigianale: il cliente ordina online, sceglie quando ritirare e chiede torte su misura.",
+      note: "È un concept, cioè una proposta di sito. Nome, contatti, prodotti e prezzi nelle immagini sono di esempio. In questa versione dimostrativa il pagamento online è simulato.",
+      problem: [
+        "In una pasticceria molti ordini arrivano al telefono o al banco, mentre c'è gente da servire. Bisogna segnare a mano quante persone, quale scritta sulla torta e quando passa il cliente.",
+        "Ogni dolce ha i suoi tempi. Una scatola di biscotti è pronta in poche ore, una torta richiede due giorni: chi ordina non lo sa e rischia di chiedere una data impossibile.",
+      ],
+      solution: [
+        "Il cliente sceglie i dolci dal catalogo e il sito gli propone solo i giorni e gli orari possibili. Li calcola dagli orari di apertura, dalle chiusure e dal dolce che richiede più tempo.",
+        "Alla fine riceve un codice da mostrare al banco. Per le torte speciali compila una richiesta con data, numero di persone e descrizione, e la pasticceria lo ricontatta con il prezzo.",
+      ],
+      features: [
+        {
+          title: "Catalogo dei dolci",
+          text: "I prodotti si filtrano per categoria o si cercano per nome. Ognuno indica in quanto tempo è pronto.",
+        },
+        {
+          title: "Formati e scritte",
+          text: "Si sceglie la confezione o il numero di persone. Sulle torte si può chiedere una scritta.",
+        },
+        {
+          title: "Ritiro su appuntamento",
+          text: "Il cliente sceglie giorno e ora tra quelli in cui la pasticceria è aperta e l'ordine può essere pronto.",
+        },
+        {
+          title: "Codice d'ordine",
+          text: "La conferma riporta giorno, ora e codice da mostrare al banco.",
+        },
+        {
+          title: "Torte su misura",
+          text: "Un modulo raccoglie occasione, numero di persone, data e idea del cliente.",
+        },
+        {
+          title: "Area cliente",
+          text: "Chi si registra ritrova i propri ordini nel suo account.",
+        },
+      ],
+      technologies: [
+        { name: "React", purpose: "le pagine, il carrello e il calcolo degli orari di ritiro" },
+        { name: "React Router", purpose: "il passaggio da una pagina all'altra senza ricaricare il sito" },
+        { name: "EmailJS", purpose: "l'invio via email di ordini e richieste, da attivare con l'account della pasticceria" },
+      ],
+      screenshots: [
+        {
+          image: screenshot1440x900(
+            pasticceriaPickup,
+            pasticceriaPickupSmall,
+            "Scelta del giorno e dell'ora di ritiro, con il riepilogo dell'ordine e il totale",
+          ),
+          caption: "Il ritiro, con i soli giorni e orari possibili",
+        },
+        {
+          image: screenshot1440x900(
+            pasticceriaCatalog,
+            pasticceriaCatalogSmall,
+            "Catalogo filtrato sui dolci sardi, con formati, prezzi e tempi di preparazione",
+          ),
+          caption: "Il catalogo, filtrato per categoria",
+        },
+        {
+          image: screenshot1440x900(
+            pasticceriaCart,
+            pasticceriaCartSmall,
+            "Carrello laterale con torta al cioccolato, pardulas e amaretti, il totale e il primo ritiro disponibile",
+          ),
+          caption: "Il carrello, con il primo ritiro disponibile",
+        },
+        {
+          image: screenshot1440x900(
+            pasticceriaConfirmation,
+            pasticceriaConfirmationSmall,
+            "Conferma dell'ordine con codice, giorno e ora del ritiro",
+          ),
+          caption: "La conferma, con il codice da mostrare al banco",
+        },
+        {
+          image: screenshot1440x900(
+            pasticceriaRequest,
+            pasticceriaRequestSmall,
+            "Modulo per chiedere una torta su misura, con numero di persone, data e descrizione",
+          ),
+          caption: "La richiesta per una torta su misura",
+        },
+      ],
+    },
   },
   {
     slug: "velluto",
@@ -164,7 +380,7 @@ export const projects: Project[] = [
       ],
       screenshots: [
         {
-          image: vellutoShot(
+          image: screenshot1440x900(
             vellutoCatalog,
             vellutoCatalogSmall,
             "Catalogo di Velluto con i filtri per tipo di pelle e prezzo e le schede di siero, crema e detergente",
@@ -172,7 +388,7 @@ export const projects: Project[] = [
           caption: "Il catalogo, con i filtri per tipo di pelle e prezzo",
         },
         {
-          image: vellutoShot(
+          image: screenshot1440x900(
             vellutoProduct,
             vellutoProductSmall,
             "Scheda del rossetto con quattro tonalità da scegliere, prezzo e pulsante per aggiungerlo al carrello",
@@ -180,7 +396,7 @@ export const projects: Project[] = [
           caption: "La scheda prodotto, con la scelta della tonalità",
         },
         {
-          image: vellutoShot(
+          image: screenshot1440x900(
             vellutoCart,
             vellutoCartSmall,
             "Carrello laterale con due prodotti, il subtotale e la barra che indica quanto manca alla spedizione gratuita",
@@ -188,7 +404,7 @@ export const projects: Project[] = [
           caption: "Il carrello, con quanto manca alla spedizione gratuita",
         },
         {
-          image: vellutoShot(
+          image: screenshot1440x900(
             vellutoInventory,
             vellutoInventorySmall,
             "Pagina Magazzino del pannello: ricerca per codice a barre, lotti in scadenza ed elenco delle giacenze",
@@ -196,7 +412,7 @@ export const projects: Project[] = [
           caption: "Il magazzino, con le giacenze e i lotti in scadenza",
         },
         {
-          image: vellutoShot(
+          image: screenshot1440x900(
             vellutoMovements,
             vellutoMovementsSmall,
             "Registro dei movimenti di magazzino con vendite, carichi, rettifiche e ordini annullati",

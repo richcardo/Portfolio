@@ -57,6 +57,18 @@ export const pages: PageSeo[] = [
       "I progetti di Riccardo Cardia: gestionali, e-commerce e siti realizzati con React, Laravel e Tailwind CSS, con le certificazioni da sviluppatore web.",
   },
   {
+    path: "/projects/sito-pizzeria",
+    title: "Sito per pizzeria con menù 3D · Riccardo Cardia",
+    description:
+      "Concept di sito per una pizzeria d'asporto: menù con pizze in 3D, listino, orari, classifica delle preferite e galleria. Realizzato con React e Laravel.",
+  },
+  {
+    path: "/projects/sito-pasticceria",
+    title: "Sito per pasticceria con ordini · Riccardo Cardia",
+    description:
+      "Concept di sito per una pasticceria: catalogo dei dolci, ordini online con giorno e ora di ritiro e richieste per torte su misura. Realizzato con React.",
+  },
+  {
     path: "/projects/velluto",
     title: "Velluto: e-commerce di cosmetici · Riccardo Cardia",
     description:

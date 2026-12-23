@@ -35,7 +35,7 @@ import logo from "../../public/WhatsApp Image 2026-04-07 at 8.56.52 AM.jpeg";
  * - YouTube/Vimeo → usa l'URL di embed (es. "https://www.youtube.com/embed/ID")
  * Se è null viene mostrato il segnaposto "in arrivo".
  */
-const DEMO_VIDEO_URL: string | null = "/pizzatrack-demo.webm";
+const DEMO_VIDEO_URL: string | null = "/pizzatrack-demo.mp4";
 /** Fotogramma mostrato prima della riproduzione (solo per video locali). */
 const DEMO_VIDEO_POSTER = "/pizzatrack-demo-poster.jpg";
 
@@ -334,16 +334,17 @@ function DemoVideo({ src, poster }: { src: string; poster: string }) {
           type="button"
           onClick={start}
           aria-label="Riproduci il video dimostrativo"
-          className="group absolute inset-0 flex flex-col items-center justify-center bg-[#05070d]/40 transition hover:bg-[#05070d]/25"
+          className="group absolute inset-0 flex items-end justify-center bg-[#05070d]/15 pb-3 transition hover:bg-transparent md:pb-12"
         >
-          <span className="relative flex">
-            <span className="absolute inset-0 animate-ping rounded-full bg-sky-400/30" />
-            <span className="relative flex h-16 w-16 md:h-24 md:w-24 items-center justify-center rounded-full border border-white/30 bg-white/15 shadow-2xl backdrop-blur-md transition group-hover:scale-110 group-hover:bg-white/25">
-              <Play size={30} className="ml-1 fill-white text-white" />
+          {/* In basso: il centro della copertina contiene il titolo del video. */}
+          <span className="flex items-center gap-2.5 rounded-full border border-white/25 bg-black/50 py-1 pl-1 pr-4 shadow-2xl backdrop-blur-md transition group-hover:scale-105 group-hover:bg-black/60 md:gap-4 md:py-2 md:pl-2 md:pr-7">
+            <span className="relative flex">
+              <span className="absolute inset-0 animate-ping rounded-full bg-sky-400/30" />
+              <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-white/20 md:h-14 md:w-14">
+                <Play className="ml-0.5 h-3 w-3 fill-white text-white md:h-6 md:w-6" />
+              </span>
             </span>
-          </span>
-          <span className="mt-4 md:mt-6 rounded-full border border-white/15 bg-black/50 px-4 py-1.5 text-xs md:text-sm font-medium text-white backdrop-blur">
-            Guarda la demo · 3:12
+            <span className="text-xs font-medium text-white md:text-base">Guarda la demo · 4:03</span>
           </span>
         </button>
       )}
@@ -1140,11 +1141,11 @@ export default function DeliverySystem() {
             <SectionHeader
               eyebrow="Demo"
               title="Guardalo in azione."
-              subtitle="Tre minuti per vedere PizzaTrack al lavoro durante una serata reale: ordini, cucina, consegne, rider e cassa."
+              subtitle="Quattro minuti per seguire un venerdì sera di lavoro con PizzaTrack: ordini, cucina, consegne, rider e chiusura della cassa."
             />
             <Reveal delay={0.1} className="mt-14">
               <div className="relative rounded-3xl border border-white/10 bg-white/[0.02] p-2 md:p-3">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#080c17]">
+                <div className="relative aspect-video overflow-hidden rounded-2xl bg-[#080c17]">
                   {DEMO_VIDEO_URL ? (
                     /\.(mp4|webm|mov)$/i.test(DEMO_VIDEO_URL) ? (
                       <DemoVideo src={DEMO_VIDEO_URL} poster={DEMO_VIDEO_POSTER} />

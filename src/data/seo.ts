@@ -14,7 +14,13 @@ export const profileLinks = {
   instagram: "https://www.instagram.com/riccardocardia1/",
 };
 
-export type PageSeo = { path: string; title: string; description: string };
+export type PageSeo = {
+  path: string;
+  title: string;
+  description: string;
+  /** Solo per le pagine che presentano un servizio: vite.config.ts ne ricava i dati strutturati Service per Google. */
+  service?: { name: string; audience: string };
+};
 
 /** Pagine da far indicizzare: sono anche quelle elencate in sitemap.xml. */
 export const pages: PageSeo[] = [
@@ -22,7 +28,27 @@ export const pages: PageSeo[] = [
     path: "/",
     title: "Riccardo Cardia · Sviluppatore web a Cagliari",
     description:
-      "Riccardo Cardia, sviluppatore web full stack a Cagliari, in Sardegna: siti web, gestionali su misura e API con React e Laravel. Parliamo del tuo progetto.",
+      "Riccardo Cardia, sviluppatore web a Cagliari: siti web, e-commerce e gestionali su misura per le attività locali della Sardegna. Parliamo del tuo progetto.",
+  },
+  {
+    path: "/gestionali-su-misura-cagliari",
+    title: "Gestionali su misura a Cagliari · Riccardo Cardia",
+    description:
+      "Lavori ancora con carta, Excel o WhatsApp? Realizzo gestionali su misura a Cagliari: ordini, clienti e incassi in un solo posto. Richiedi un preventivo.",
+    service: {
+      name: "Gestionali su misura",
+      audience: "Attività locali che lavorano con carta, Excel o WhatsApp",
+    },
+  },
+  {
+    path: "/siti-web-ristoranti-cagliari",
+    title: "Siti web per ristoranti a Cagliari · Riccardo Cardia",
+    description:
+      "Menu online, prenotazioni e ordini dal sito, visibilità su Google: realizzo siti per ristoranti, pizzerie e pasticcerie a Cagliari. Richiedi un preventivo.",
+    service: {
+      name: "Siti web per ristoranti, pizzerie e pasticcerie",
+      audience: "Ristoranti, pizzerie e pasticcerie",
+    },
   },
   {
     path: "/projects",

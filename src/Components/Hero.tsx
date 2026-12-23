@@ -59,7 +59,7 @@ export default function Hero() {
           <div className="w-full text-center lg:text-left">
             <span className="mb-8 hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs text-slate-300 md:inline-flex">
               <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
-              Full Stack Web Developer
+              Per le attività locali
             </span>
 
             <h1 className="text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-5xl xl:text-[56px]">

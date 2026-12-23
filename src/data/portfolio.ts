@@ -28,6 +28,9 @@ export const contacts = {
   ...profileLinks,
 };
 
+/** Link che apre la chat WhatsApp con il messaggio già scritto. */
+export const whatsappLink = (message: string) => `${contacts.whatsapp}?text=${encodeURIComponent(message)}`;
+
 /* -------------------------------------------------------------------- Skills */
 
 export type Skill = { name: string; logo: string };

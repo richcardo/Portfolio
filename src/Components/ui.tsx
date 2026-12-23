@@ -84,15 +84,17 @@ export function GridBackground({ size = 56 }: { size?: number }) {
   );
 }
 
-/** Intestazione standard delle pagine interne (Progetti, Contatti). */
+/** Intestazione standard delle pagine interne. `children` compare sotto il sottotitolo, es. i pulsanti. */
 export function PageHero({
   eyebrow,
   title,
   subtitle,
+  children,
 }: {
   eyebrow: string;
   title: ReactNode;
   subtitle?: string;
+  children?: ReactNode;
 }) {
   return (
     <section className="relative">
@@ -125,6 +127,15 @@ export function PageHero({
           >
             {subtitle}
           </motion.p>
+        )}
+        {children && (
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+          >
+            {children}
+          </motion.div>
         )}
       </div>
     </section>

@@ -9,9 +9,9 @@ const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
 /** Descrive a Google chi è il titolare del sito e quali sono i suoi profili. */
-const personJsonLd = JSON.stringify({
-  '@context': 'https://schema.org',
+const person = {
   '@type': 'Person',
+  '@id': `${SITE_URL}/#riccardo-cardia`,
   name: 'Riccardo Cardia',
   jobTitle: 'Full Stack Web Developer',
   url: `${SITE_URL}/`,
@@ -22,7 +22,23 @@ const personJsonLd = JSON.stringify({
     addressCountry: 'IT',
   },
   sameAs: Object.values(profileLinks),
-})
+}
+
+/** Dati strutturati della pagina: il titolare nella home, il servizio offerto nelle pagine dei servizi. */
+function structuredData(page: PageSeo): object | null {
+  if (page.path === '/') return person
+  if (!page.service) return null
+  return {
+    '@type': 'Service',
+    name: page.service.name,
+    serviceType: page.service.name,
+    description: page.description,
+    url: SITE_URL + page.path,
+    areaServed: { '@type': 'City', name: 'Cagliari' },
+    audience: { '@type': 'Audience', audienceType: page.service.audience },
+    provider: person,
+  }
+}
 
 function seoTags(page: PageSeo): string {
   const title = escapeHtml(page.title)
@@ -47,7 +63,11 @@ function seoTags(page: PageSeo): string {
       '<meta name="twitter:card" content="summary_large_image" />',
     )
   }
-  if (page.path === '/') tags.push(`<script type="application/ld+json">${personJsonLd}</script>`)
+  const data = structuredData(page)
+  if (data) {
+    const json = JSON.stringify({ '@context': 'https://schema.org', ...data })
+    tags.push(`<script type="application/ld+json">${json}</script>`)
+  }
   return tags.join('\n  ')
 }
 

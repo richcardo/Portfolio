@@ -21,9 +21,16 @@ import {
   ServiceSteps,
   type ServiceItem,
 } from "../Components/service";
-import { GradientText, PageHero, SectionHeader } from "../Components/ui";
+import ProjectCard from "../Components/ProjectCard";
+import { GradientText, PageHero, Reveal, SectionHeader } from "../Components/ui";
+import { startingPrices } from "../data/business";
+import { projects } from "../data/projects";
 
 const WHATSAPP_MESSAGE = "Ciao Riccardo, vorrei informazioni su un sito per il mio locale.";
+
+/** Progetti mostrati come esempi, nell'ordine in cui compaiono in src/data/projects.ts. */
+const EXAMPLE_SLUGS = ["sito-pizzeria", "sito-pasticceria"];
+const examples = projects.filter((project) => EXAMPLE_SLUGS.includes(project.slug));
 
 const problems: ServiceItem[] = [
   {
@@ -153,8 +160,23 @@ export default function RestaurantWebsites() {
         }
         subtitle="Chi ha fame cerca dal telefono. Fagli trovare subito il menu, gli orari e un modo semplice per prenotare o ordinare."
       >
-        <QuoteButtons whatsappMessage={WHATSAPP_MESSAGE} />
+        <QuoteButtons whatsappMessage={WHATSAPP_MESSAGE} startingPrice={startingPrices.restaurantWebsite} />
       </PageHero>
+
+      <ServiceSection>
+        <SectionHeader
+          eyebrow="Esempi"
+          title="Guarda come può essere il tuo sito."
+          subtitle="Sono due proposte che ho realizzato per mostrarti cosa si può fare. Il tuo sito avrà il tuo nome, le tue foto e i tuoi piatti."
+        />
+        <div className="mx-auto mt-14 grid max-w-4xl gap-5 md:grid-cols-2">
+          {examples.map((project, i) => (
+            <Reveal key={project.slug} delay={i * 0.08}>
+              <ProjectCard project={project} />
+            </Reveal>
+          ))}
+        </div>
+      </ServiceSection>
 
       <ServiceSection>
         <SectionHeader eyebrow="I problemi" title="Cosa succede senza un buon sito." />

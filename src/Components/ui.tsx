@@ -103,7 +103,7 @@ export function PageHero({
     <section className="relative">
       <GridBackground />
       <div className="pointer-events-none absolute left-1/2 top-[-260px] h-[520px] w-[860px] -translate-x-1/2 rounded-full bg-sky-500/15 blur-[140px]" />
-      <div className="relative mx-auto max-w-6xl px-6 pt-20 md:pt-28 pb-12 text-center">
+      <div className="relative mx-auto max-w-6xl px-6 pt-10 md:pt-28 pb-12 text-center">
         <span className="enter-up [--enter-distance:16px] [animation-duration:0.6s] inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-sm text-slate-300 backdrop-blur">
           <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
           {eyebrow}

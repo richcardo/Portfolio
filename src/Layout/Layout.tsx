@@ -3,7 +3,9 @@ import { Outlet, useLocation } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import Navbar from "../Components/Navbar";
 import Footer from "../Components/Footer";
+import CookieBanner from "../Components/CookieBanner";
 import { SITE_URL, findPageSeo } from "../data/seo";
+import { recordContactLinkClicks, startMeasurement } from "../measurement";
 
 export default function Layout() {
   const { pathname, hash } = useLocation();
@@ -26,6 +28,11 @@ export default function Layout() {
     document.querySelector('link[rel="canonical"]')?.setAttribute("href", SITE_URL + page.path);
   }, [pathname]);
 
+  useEffect(() => {
+    startMeasurement();
+    return recordContactLinkClicks();
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="flex min-h-screen flex-col bg-[#05070d] text-slate-300 antialiased">
@@ -35,6 +42,7 @@ export default function Layout() {
           <Outlet />
         </main>
         <Footer />
+        <CookieBanner />
       </div>
     </MotionConfig>
   );

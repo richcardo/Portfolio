@@ -1,4 +1,3 @@
-import emailjs from "emailjs-com";
 import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -10,6 +9,28 @@ import { contacts } from "../data/portfolio";
 type Status = "idle" | "sending" | "success" | "error";
 
 const emptyForm = { name: "", email: "", message: "" };
+
+type ContactForm = typeof emptyForm;
+
+/**
+ * Chiave di Web3Forms, il servizio che spedisce via email i messaggi del form.
+ * È pubblica: permette solo di scrivere all'indirizzo per cui è stata creata, info@cardiariccardodev.app.
+ * Per cambiare destinatario serve una nuova chiave: modificare contacts.email non basta.
+ */
+const WEB3FORMS_ACCESS_KEY = "018e6521-f3cb-4f47-93df-e5800df29f2f";
+
+/** Invia il messaggio a Web3Forms, che usa il campo email come indirizzo di risposta. Genera un errore se l'invio non riesce. */
+async function sendContactMessage(form: ContactForm) {
+  // FormData e non JSON: con JSON il browser invia prima una richiesta OPTIONS, e se viene rifiutata il messaggio non parte.
+  const body = new FormData();
+  body.append("access_key", WEB3FORMS_ACCESS_KEY);
+  body.append("subject", `Nuovo messaggio dal sito da ${form.name}`);
+  for (const [field, value] of Object.entries(form)) body.append(field, value);
+
+  const response = await fetch("https://api.web3forms.com/submit", { method: "POST", body });
+  const result: { success?: boolean; message?: string } = await response.json();
+  if (!response.ok || !result.success) throw new Error(`Web3Forms ${response.status}: ${result.message}`);
+}
 
 const channels = [
   {
@@ -50,22 +71,18 @@ function Contact() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus("sending");
 
-    // Destinatario e indirizzo di risposta si impostano nel template su EmailJS, non qui.
-    // EmailJS usa to_email solo se il campo "To Email" del template contiene {{to_email}},
-    // e reply_to (l'indirizzo di chi compila il form) solo se "Reply To" contiene {{reply_to}}.
-    const params = { ...form, to_email: contacts.email, reply_to: form.email };
-
-    emailjs.send("service_0oda5oj", "template_q3c7svp", params, "NhDMx_jwolRkZa2Uo").then(
-      () => {
-        setStatus("success");
-        setForm(emptyForm);
-      },
-      () => setStatus("error"),
-    );
+    try {
+      await sendContactMessage(form);
+      setStatus("success");
+      setForm(emptyForm);
+    } catch (error) {
+      console.error("Invio del form di contatto non riuscito:", error);
+      setStatus("error");
+    }
   };
 
   return (

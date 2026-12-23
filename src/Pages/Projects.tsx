@@ -2,7 +2,8 @@ import { Award, CalendarDays, Clock, ExternalLink } from "lucide-react";
 import ProjectCard from "../Components/ProjectCard";
 import Slider from "../Components/Slider";
 import { GradientText, PageHero, Reveal, SectionHeader } from "../Components/ui";
-import { certifications, projects } from "../data/portfolio";
+import { certifications } from "../data/portfolio";
+import { projects } from "../data/projects";
 
 export default function Projects() {
   return (
@@ -14,7 +15,7 @@ export default function Projects() {
             Progetti che <GradientText>risolvono problemi reali.</GradientText>
           </>
         }
-        subtitle="Gestionali, web app e siti realizzati con React, Laravel e Tailwind CSS: ogni progetto nasce da un'esigenza concreta."
+        subtitle="Gestionali, e-commerce e siti realizzati con React, Laravel e Tailwind CSS: ogni progetto nasce da un'esigenza concreta."
       />
 
       {/* -------------------------------------------------------- PROGETTI */}

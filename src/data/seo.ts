@@ -28,7 +28,13 @@ export const pages: PageSeo[] = [
     path: "/projects",
     title: "Progetti e certificazioni · Riccardo Cardia",
     description:
-      "I progetti di Riccardo Cardia: gestionali, web app e siti realizzati con React, Laravel e Tailwind CSS, con le certificazioni da sviluppatore web.",
+      "I progetti di Riccardo Cardia: gestionali, e-commerce e siti realizzati con React, Laravel e Tailwind CSS, con le certificazioni da sviluppatore web.",
+  },
+  {
+    path: "/projects/velluto",
+    title: "Velluto: e-commerce di cosmetici · Riccardo Cardia",
+    description:
+      "Velluto è un e-commerce di cosmetici con catalogo, carrello, ordini e magazzino in un unico pannello. Progetto personale realizzato con React e Laravel.",
   },
   {
     path: "/delivery-system",

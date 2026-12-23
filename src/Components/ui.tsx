@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
+import type { ProjectLabel } from "../data/projects";
 
 /** Elemento che appare con un fade-in verso l'alto quando entra nel viewport. */
 export function Reveal({
@@ -134,6 +135,15 @@ export function GradientText({ children }: { children: ReactNode }) {
   return (
     <span className="bg-linear-to-r from-sky-300 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
       {children}
+    </span>
+  );
+}
+
+/** Etichetta che dice per chi è nato un progetto: prodotto proprio, progetto personale, concept o cliente. */
+export function ProjectLabelBadge({ label }: { label: ProjectLabel }) {
+  return (
+    <span className="rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-0.5 text-[11px] font-medium text-slate-200">
+      {label}
     </span>
   );
 }

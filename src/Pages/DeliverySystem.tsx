@@ -27,7 +27,7 @@ import {
 
 import { GlassCard, Reveal, SectionHeader } from "../Components/ui";
 import { Layer, ScrollPerspective, TiltCard } from "../Components/effects3d";
-import logo from "../../public/WhatsApp Image 2026-04-07 at 8.56.52 AM.jpeg";
+import logo from "../assets/projects/pizzatrack-logo.webp";
 
 /**
  * Video dimostrativo.

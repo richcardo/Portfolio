@@ -1,47 +1,11 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import type { Project } from "../data/portfolio";
-
-const positionClass = {
-  top: "object-top",
-  center: "object-center",
-  "left-top": "object-left-top",
-} as const;
-
-function CardShell({ project, children }: { project: Project; children: ReactNode }) {
-  const cls =
-    "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] transition duration-300 hover:border-sky-400/30 hover:bg-white/[0.04] md:hover:-translate-y-1 md:hover:shadow-[0_30px_80px_-30px_rgba(56,189,248,0.35)]";
-
-  if (project.to)
-    return (
-      <Link to={project.to} className={cls}>
-        {children}
-      </Link>
-    );
-  if (project.href)
-    return (
-      <a href={project.href} target="_blank" rel="noreferrer" className={cls}>
-        {children}
-      </a>
-    );
-  return <div className={cls}>{children}</div>;
-}
-
-/** Cornice browser comune a tutte le copertine, così le card hanno la stessa altezza. */
-function BrowserFrame({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0a1020]">
-      <div className="flex items-center gap-1.5 border-b border-white/10 bg-white/[0.03] px-3 py-2">
-        <span className="h-2 w-2 rounded-full bg-red-400/70" />
-        <span className="h-2 w-2 rounded-full bg-amber-400/70" />
-        <span className="h-2 w-2 rounded-full bg-emerald-400/70" />
-        <span className="ml-2 truncate rounded-md bg-black/30 px-2 py-0.5 text-[10px] text-slate-500">{label}</span>
-      </div>
-      <div className="relative aspect-[16/10] overflow-hidden">{children}</div>
-    </div>
-  );
-}
+import { ArrowRight, ArrowUpRight, Code2 } from "lucide-react";
+import { skills } from "../data/portfolio";
+import type { Project } from "../data/projects";
+import BrowserFrame from "./BrowserFrame";
+import ProjectPicture from "./ProjectPicture";
+import { ProjectLabelBadge } from "./ui";
 
 /** Logo centrato su sfondo sfumato (per progetti senza uno screenshot adatto). */
 function LogoCover({ project }: { project: Project }) {
@@ -56,47 +20,81 @@ function LogoCover({ project }: { project: Project }) {
         }}
       />
       <div className="absolute h-32 w-32 rounded-full bg-sky-400/30 blur-3xl" />
-      <img
-        src={project.image}
-        alt={`Logo ${project.title}`}
-        loading="lazy"
-        decoding="async"
+      <ProjectPicture
+        image={project.image}
         className="relative h-1/2 w-auto rounded-2xl shadow-2xl shadow-sky-500/30 transition duration-500 group-hover:scale-105"
       />
     </div>
   );
 }
 
-function ScreenshotCover({ project }: { project: Project }) {
-  return (
-    <img
-      src={project.image}
-      alt={`Anteprima di ${project.title}`}
-      loading="lazy"
-      decoding="async"
-      className={`h-full w-full object-cover ${positionClass[project.imagePosition ?? "top"]} transition duration-700 group-hover:scale-105`}
-    />
+/** Pulsante della card. `after:inset-0` estende l'area cliccabile a tutta la card. */
+function CardLink({ project }: { project: Project }) {
+  const { link, title } = project;
+  if (!link)
+    return (
+      <p className="rounded-xl border border-dashed border-white/10 px-4 py-2.5 text-center text-sm text-slate-400">
+        Demo non disponibile online
+      </p>
+    );
+
+  const className =
+    "inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white transition after:absolute after:inset-0 after:rounded-2xl group-hover:border-sky-400/30 group-hover:bg-sky-400/10 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-sky-400";
+
+  if (link.type === "page")
+    return (
+      <Link to={link.to} className={className}>
+        Scopri {title}
+        <ArrowRight size={15} className="transition group-hover:translate-x-0.5" />
+      </Link>
+    );
+
+  const external = (icon: ReactNode, text: string) => (
+    <a href={link.href} target="_blank" rel="noreferrer" className={className}>
+      {icon}
+      {text}
+      <ArrowUpRight size={15} className="transition group-hover:translate-x-0.5" />
+    </a>
   );
+  return link.type === "code"
+    ? external(<Code2 size={15} />, "Guarda il codice su GitHub")
+    : external(null, `Visita il sito di ${title}`);
 }
 
 export default function ProjectCard({ project }: { project: Project }) {
-  const cta = project.to ? "Scopri il progetto" : project.href ? "Visita il sito" : null;
-  const CtaIcon = project.to ? ArrowRight : ArrowUpRight;
   const visibleLogos = project.logos.slice(0, 5);
   const hiddenLogos = project.logos.length - visibleLogos.length;
+  const hoverStyle = project.link
+    ? "group hover:border-sky-400/30 hover:bg-white/[0.04] md:hover:-translate-y-1 md:hover:shadow-[0_30px_80px_-30px_rgba(56,189,248,0.35)]"
+    : "";
 
   return (
-    <CardShell project={project}>
+    <article
+      className={`relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] transition duration-300 ${hoverStyle}`}
+    >
       <div className="p-2">
-        <BrowserFrame label={project.url ?? project.title}>
-          {project.cover === "logo" ? <LogoCover project={project} /> : <ScreenshotCover project={project} />}
+        <BrowserFrame label={project.title}>
+          {project.cover === "logo" ? (
+            <LogoCover project={project} />
+          ) : (
+            <ProjectPicture
+              image={project.image}
+              sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw"
+              className="h-full w-full object-cover object-left-top transition duration-700 group-hover:scale-105"
+            />
+          )}
         </BrowserFrame>
       </div>
 
       <div className="flex flex-1 flex-col px-5 pb-5 pt-3">
-        <h3 className="text-xl font-semibold text-white">{project.title}</h3>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-xl font-semibold text-white">{project.title}</h3>
+          <ProjectLabelBadge label={project.label} />
+        </div>
 
-        <ul className="mt-3 flex flex-wrap gap-1.5">
+        <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-400">{project.description}</p>
+
+        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Tecnologie principali">
           {project.tags.map((t) => (
             <li
               key={t}
@@ -107,31 +105,31 @@ export default function ProjectCard({ project }: { project: Project }) {
           ))}
         </ul>
 
-        <p className="mt-4 flex-1 text-sm leading-relaxed text-slate-400">{project.description}</p>
-
         <div className="mt-5 flex flex-col gap-4 border-t border-white/5 pt-5">
           <div className="flex items-center gap-3">
             <div className="flex -space-x-2">
-              {visibleLogos.map((logo, i) => (
+              {visibleLogos.map((name) => (
                 <span
-                  key={i}
+                  key={name}
                   className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border-2 border-[#0b0e16] bg-white p-1"
                 >
-                  <img src={logo} alt="" loading="lazy" className="h-full w-full object-contain" />
+                  <img
+                    src={skills.find((s) => s.name === name)?.logo}
+                    alt={`Logo ${name}`}
+                    width={24}
+                    height={24}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-contain"
+                  />
                 </span>
               ))}
             </div>
-            {hiddenLogos > 0 && <span className="text-xs text-slate-500">+{hiddenLogos} tecnologie</span>}
+            {hiddenLogos > 0 && <span className="text-xs text-slate-400">+{hiddenLogos} tecnologie</span>}
           </div>
-
-          {cta && (
-            <span className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white transition group-hover:border-sky-400/30 group-hover:bg-sky-400/10">
-              {cta}
-              <CtaIcon size={15} className="transition group-hover:translate-x-0.5" />
-            </span>
-          )}
+          <CardLink project={project} />
         </div>
       </div>
-    </CardShell>
+    </article>
   );
 }

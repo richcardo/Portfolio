@@ -4,8 +4,9 @@ import Hero from "../Components/Hero";
 import Slider from "../Components/Slider";
 import ProjectCard from "../Components/ProjectCard";
 import { Reveal, SectionHeader } from "../Components/ui";
-import { contacts, projects } from "../data/portfolio";
-import pizzaTrackLogo from "../../public/WhatsApp Image 2026-04-07 at 8.56.52 AM.jpeg";
+import { contacts } from "../data/portfolio";
+import { projects } from "../data/projects";
+import pizzaTrackLogo from "../assets/projects/pizzatrack-logo.webp";
 
 const services = [
   {
@@ -78,7 +79,7 @@ export default function Home() {
               center={false}
               eyebrow="Progetti"
               title="Lavori in evidenza."
-              subtitle="Una selezione dei progetti che ho realizzato, dai gestionali alle web app."
+              subtitle="Una selezione dei progetti che ho realizzato, dai gestionali agli e-commerce."
             />
             <Reveal>
               <Link
@@ -114,6 +115,10 @@ export default function Home() {
                 <img
                   src={pizzaTrackLogo}
                   alt="Logo PizzaTrack"
+                  width={512}
+                  height={512}
+                  loading="lazy"
+                  decoding="async"
                   className="h-24 w-24 rounded-3xl shadow-2xl shadow-sky-500/30 transition duration-500 group-hover:rotate-3 group-hover:scale-105"
                 />
                 <div>

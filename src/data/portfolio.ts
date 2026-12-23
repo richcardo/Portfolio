@@ -14,10 +14,6 @@ import figma from "../../public/5968242.png";
 import postman from "../../public/5968381.png";
 import supabase from "../../public/supabase.png";
 
-import todoListShot from "../../public/Screenshot 2026-03-25 220854.png";
-import pizzaTrackLogo from "../../public/WhatsApp Image 2026-04-07 at 8.56.52 AM.jpeg";
-import rehacktorShot from "../../public/rehacktor-preview.jpg";
-
 import { profileLinks } from "./seo";
 import fullStackCert from "../../public/riccardo-cardia-1.png";
 import reactCert from "../../public/riccardo-cardia_pages-to-jpg-0001.jpg";
@@ -36,7 +32,7 @@ export const contacts = {
 
 export type Skill = { name: string; logo: string };
 
-export const skills: Skill[] = [
+export const skills = [
   { name: "JavaScript", logo: javascript },
   { name: "HTML5", logo: html },
   { name: "React", logo: react },
@@ -52,63 +48,10 @@ export const skills: Skill[] = [
   { name: "Figma", logo: figma },
   { name: "Postman", logo: postman },
   { name: "ChatGPT", logo: chatgpt },
-];
+] as const satisfies readonly Skill[];
 
-/* ------------------------------------------------------------------ Progetti */
-
-export type Project = {
-  title: string;
-  description: string;
-  image: string;
-  /**
-   * "screenshot": anteprima del sito in una cornice browser (default)
-   * "logo": logo centrato su sfondo sfumato
-   */
-  cover?: "screenshot" | "logo";
-  /** Punto di ancoraggio dello screenshot quando viene ritagliato */
-  imagePosition?: "top" | "center" | "left-top";
-  /** Indirizzo mostrato nella barra della cornice browser */
-  url?: string;
-  tags: string[];
-  logos: string[];
-  /** Link esterno al progetto online */
-  href?: string;
-  /** Rotta interna del sito */
-  to?: string;
-};
-
-export const projects: Project[] = [
-  {
-    title: "PizzaTrack",
-    description:
-      "Gestionale per pizzerie che traccia le consegne in tempo reale, calcola gli incassi di ogni rider e offre statistiche su rider, clienti e fasce orarie.",
-    image: pizzaTrackLogo,
-    cover: "logo",
-    tags: ["Laravel", "Bootstrap"],
-    logos: [laravel, php, bootstrap, javascript, html, github, figma, vscode],
-    to: "/delivery-system",
-  },
-  {
-    title: "Rehacktor",
-    description:
-      "Sito web per la classificazione dei giochi, realizzato con React e Tailwind CSS e integrato con Supabase.",
-    image: rehacktorShot,
-    imagePosition: "left-top",
-    tags: ["React", "Tailwind CSS"],
-    logos: [react, tailwind, javascript, supabase, nodejs, github, figma, postman],
-  },
-  {
-    title: "TodoList",
-    description:
-      "App per aggiungere task, contrassegnarli come svolti, eliminare quelli completati e filtrarli per Tutti, Completati e In corso.",
-    image: todoListShot,
-    imagePosition: "center",
-    url: "todo-list-five-plum-14.vercel.app",
-    tags: ["React", "Tailwind CSS"],
-    logos: [react, tailwind, javascript, html, nodejs, github, figma, postman],
-    href: "https://todo-list-five-plum-14.vercel.app/",
-  },
-];
+/** Nomi delle tecnologie che hanno un logo. */
+export type SkillName = (typeof skills)[number]["name"];
 
 /* --------------------------------------------------------------- Formazione */
 

@@ -4,6 +4,7 @@ import Layout from "./Layout/Layout";
 import Home from "./Pages/Home";
 import Contact from "./Pages/Contact";
 import Projects from "./Pages/Projects";
+import ProjectDetail from "./Pages/ProjectDetail";
 import DeliverySystem from "./Pages/DeliverySystem";
 import NotFound from "./Pages/NotFound";
 
@@ -15,6 +16,7 @@ function App() {
           <Route path="/" element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="projects" element={<Projects />} />
+            <Route path="projects/:slug" element={<ProjectDetail />} />
             <Route path="contact" element={<Contact />} />
             <Route path="delivery-system" element={<DeliverySystem />} />
             <Route path="*" element={<NotFound />} />

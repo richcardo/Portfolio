@@ -54,9 +54,10 @@ function Contact() {
     e.preventDefault();
     setStatus("sending");
 
-    // Il destinatario reale è quello impostato nel template su EmailJS:
-    // per usare questo valore, nel template imposta "To Email" a {{to_email}}.
-    const params = { ...form, to_email: contacts.email };
+    // Destinatario e indirizzo di risposta si impostano nel template su EmailJS, non qui.
+    // EmailJS usa to_email solo se il campo "To Email" del template contiene {{to_email}},
+    // e reply_to (l'indirizzo di chi compila il form) solo se "Reply To" contiene {{reply_to}}.
+    const params = { ...form, to_email: contacts.email, reply_to: form.email };
 
     emailjs.send("service_0oda5oj", "template_q3c7svp", params, "NhDMx_jwolRkZa2Uo").then(
       () => {

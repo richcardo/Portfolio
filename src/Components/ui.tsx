@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
-import { motion } from "framer-motion";
 import type { ProjectLabel } from "../data/projects";
+import { useEntranceOnScroll } from "../hooks/useEntranceOnScroll";
 
-/** Elemento che appare con un fade-in verso l'alto quando entra nel viewport. */
+const REVEAL_HIDDEN = { opacity: "0", transform: "translateY(32px)" };
+
+/** Elemento che appare con un fade-in verso l'alto quando entra nello schermo. */
 export function Reveal({
   children,
   delay = 0,
@@ -12,16 +14,17 @@ export function Reveal({
   delay?: number;
   className?: string;
 }) {
+  const ref = useEntranceOnScroll<HTMLDivElement>({
+    hidden: REVEAL_HIDDEN,
+    duration: 0.7,
+    delay,
+    easing: "cubic-bezier(0.21, 0.47, 0.32, 0.98)",
+    margin: 80,
+  });
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 32 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
-      className={className}
-    >
+    <div ref={ref} className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -101,41 +104,22 @@ export function PageHero({
       <GridBackground />
       <div className="pointer-events-none absolute left-1/2 top-[-260px] h-[520px] w-[860px] -translate-x-1/2 rounded-full bg-sky-500/15 blur-[140px]" />
       <div className="relative mx-auto max-w-6xl px-6 pt-20 md:pt-28 pb-12 text-center">
-        <motion.span
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-sm text-slate-300 backdrop-blur"
-        >
+        <span className="enter-up [--enter-distance:16px] [animation-duration:0.6s] inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-sm text-slate-300 backdrop-blur">
           <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
           {eyebrow}
-        </motion.span>
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="mx-auto mt-8 max-w-4xl text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-white leading-[1.05]"
-        >
+        </span>
+        <h1 className="enter-up [animation-delay:0.1s] mx-auto mt-8 max-w-4xl text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-white leading-[1.05]">
           {title}
-        </motion.h1>
+        </h1>
         {subtitle && (
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="mx-auto mt-6 max-w-2xl text-lg text-slate-400 leading-relaxed"
-          >
+          <p className="enter-up [animation-delay:0.2s] mx-auto mt-6 max-w-2xl text-lg text-slate-400 leading-relaxed">
             {subtitle}
-          </motion.p>
+          </p>
         )}
         {children && (
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-          >
+          <div className="enter-up [animation-delay:0.3s]">
             {children}
-          </motion.div>
+          </div>
         )}
       </div>
     </section>

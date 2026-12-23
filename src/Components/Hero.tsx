@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { usePrefersReducedMotion } from "../hooks/hydration";
 import Laptop3D from "./Laptop3D";
 import { GradientText, GridBackground } from "./ui";
 
@@ -21,7 +22,7 @@ const INITIAL_OPENING = 0.35;
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
 
   const scrollToOpen = useMotionValue(400);
   useEffect(() => {

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import type { CSSProperties, PointerEvent } from "react";
-import { motion, MotionConfig, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { motion, MotionConfig, useMotionValue, useSpring, useTransform } from "framer-motion";
 import {
   ArrowRight,
   Banknote,
@@ -27,6 +27,8 @@ import {
 
 import { GlassCard, Reveal, SectionHeader } from "../Components/ui";
 import { Layer, ScrollPerspective, TiltCard } from "../Components/effects3d";
+import { usePrefersReducedMotion } from "../hooks/hydration";
+import { useEntranceOnScroll } from "../hooks/useEntranceOnScroll";
 import logo from "../assets/projects/pizzatrack-logo.webp";
 
 /**
@@ -116,6 +118,34 @@ function StatusPill({ status }: { status: DeliveryStatus }) {
       {map.label}
     </span>
   );
+}
+
+const NO_HEIGHT = { height: "0%" };
+const NO_WIDTH = { width: "0%" };
+
+/** Barra di un grafico che cresce fino a `size` (es. "80%") quando entra nello schermo. */
+function GrowingBar({
+  dimension,
+  size,
+  duration,
+  delay,
+  color,
+  className,
+}: {
+  dimension: "height" | "width";
+  size: string;
+  /** Durata e ritardo in secondi */
+  duration: number;
+  delay: number;
+  color?: string;
+  className: string;
+}) {
+  const ref = useEntranceOnScroll<HTMLDivElement>({
+    hidden: dimension === "height" ? NO_HEIGHT : NO_WIDTH,
+    duration,
+    delay,
+  });
+  return <div ref={ref} className={className} style={{ [dimension]: size, backgroundColor: color }} />;
 }
 
 function PaymentPill({ payment }: { payment: Payment }) {
@@ -261,7 +291,7 @@ function LiveMap({
 
 /** Mappa live su un piano 3D inclinato che ruota leggermente seguendo il mouse. */
 function LiveMap3D() {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const px = useMotionValue(0);
   const py = useMotionValue(0);
   const sx = useSpring(px, { stiffness: 90, damping: 20 });
@@ -572,44 +602,24 @@ export default function DeliverySystem() {
           <div className="pointer-events-none absolute right-[-200px] top-[200px] h-[400px] w-[400px] rounded-full bg-orange-500/10 blur-[120px]" />
 
           <div className="relative mx-auto max-w-6xl px-6 pt-20 md:pt-28 pb-16 text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-1.5 pr-4 text-sm text-slate-300 backdrop-blur"
-            >
+            <div className="enter-up [--enter-distance:16px] [animation-duration:0.6s] inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-1.5 pr-4 text-sm text-slate-300 backdrop-blur">
               <img src={logo} alt="Logo PizzaTrack" className="h-7 w-7 rounded-full object-cover" />
               Il gestionale per pizzerie con consegna a domicilio
-            </motion.div>
+            </div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1 }}
-              className="mx-auto mt-8 max-w-4xl text-4xl sm:text-5xl md:text-7xl font-semibold tracking-tight text-white leading-[1.05]"
-            >
+            <h1 className="enter-up [animation-delay:0.1s] mx-auto mt-8 max-w-4xl text-4xl sm:text-5xl md:text-7xl font-semibold tracking-tight text-white leading-[1.05]">
               Ogni consegna,{" "}
               <span className="bg-linear-to-r from-sky-300 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
                 sotto controllo.
               </span>
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="mx-auto mt-6 max-w-2xl text-lg md:text-xl text-slate-400 leading-relaxed"
-            >
+            <p className="enter-up [animation-delay:0.2s] mx-auto mt-6 max-w-2xl text-lg md:text-xl text-slate-400 leading-relaxed">
               <span className="text-white font-medium">PizzaTrack</span> traccia le consegne della tua pizzeria in tempo
               reale: assegni gli ordini ai rider, segui ogni spostamento sulla mappa e a fine serata la cassa è già fatta.
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3"
-            >
+            <div className="enter-up [animation-delay:0.3s] mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
               <a
                 href="#demo"
                 className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-200"
@@ -624,29 +634,19 @@ export default function DeliverySystem() {
                 Scopri le funzionalità
                 <ArrowRight size={16} className="transition group-hover:translate-x-0.5" />
               </a>
-            </motion.div>
+            </div>
 
-            <motion.ul
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.45 }}
-              className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-slate-500"
-            >
+            <ul className="enter-up [--enter-distance:0px] [animation-delay:0.45s] mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-slate-500">
               {["Tracciamento in tempo reale", "POS e contanti", "Report automatici"].map((t) => (
                 <li key={t} className="inline-flex items-center gap-2">
                   <CircleCheck size={15} className="text-sky-400" />
                   {t}
                 </li>
               ))}
-            </motion.ul>
+            </ul>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 60, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 1, delay: 0.4, ease: [0.21, 0.47, 0.32, 0.98] }}
-            className="relative mx-auto max-w-5xl px-4 md:px-6 pb-24"
-          >
+          <div className="enter-up [--enter-distance:60px] [--enter-scale:0.97] [animation-duration:1s] [animation-delay:0.4s] relative mx-auto max-w-5xl px-4 md:px-6 pb-24">
             <ScrollPerspective from={18}>
               <TiltCard max={5} scale={1} glare={false} perspective={2000}>
                 <div className="absolute inset-x-10 top-10 bottom-0 rounded-3xl bg-sky-500/20 blur-3xl" />
@@ -685,7 +685,7 @@ export default function DeliverySystem() {
                 </Layer>
               </TiltCard>
             </ScrollPerspective>
-          </motion.div>
+          </div>
         </section>
 
         {/* --------------------------------------------------------- PROBLEMA */}
@@ -964,11 +964,11 @@ export default function DeliverySystem() {
                       const peak = h.value === maxLoad;
                       return (
                         <div key={h.slot} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
-                          <motion.div
-                            initial={{ height: 0 }}
-                            whileInView={{ height: `${(h.value / maxLoad) * 100}%` }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.8, delay: i * 0.05, ease: "easeOut" }}
+                          <GrowingBar
+                            dimension="height"
+                            size={`${(h.value / maxLoad) * 100}%`}
+                            duration={0.8}
+                            delay={i * 0.05}
                             className={`w-full rounded-t-md ${
                               peak
                                 ? "bg-linear-to-t from-orange-500/60 to-orange-300"
@@ -1007,13 +1007,13 @@ export default function DeliverySystem() {
                           </span>
                         </div>
                         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/5">
-                          <motion.div
-                            initial={{ width: 0 }}
-                            whileInView={{ width: `${r.pct}%` }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 1, delay: 0.2 + i * 0.1, ease: "easeOut" }}
+                          <GrowingBar
+                            dimension="width"
+                            size={`${r.pct}%`}
+                            duration={1}
+                            delay={0.2 + i * 0.1}
                             className="h-full rounded-full"
-                            style={{ backgroundColor: riders[i].color }}
+                            color={riders[i].color}
                           />
                         </div>
                       </li>
@@ -1090,15 +1090,9 @@ export default function DeliverySystem() {
                   </ul>
                 </GlassCard>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 20, rotate: -4 }}
-                  whileInView={{ opacity: 1, y: 0, rotate: -4 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, delay: 0.4 }}
-                  className="absolute -bottom-16 right-2 md:-right-8 w-60"
-                >
+                <Reveal delay={0.4} className="absolute -bottom-16 right-2 w-60 -rotate-4 md:-right-8">
                   <CouponFlip />
-                </motion.div>
+                </Reveal>
               </div>
             </Reveal>
           </div>

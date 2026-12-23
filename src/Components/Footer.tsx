@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
 import { Code2 } from "lucide-react";
 import { contacts } from "../data/portfolio";
+import { useIsHydrating } from "../hooks/hydration";
 
 const socials = [
   { href: contacts.github, label: "GitHub", icon: FaGithub },
@@ -10,6 +11,10 @@ const socials = [
 ];
 
 function Footer() {
+  // L'anno si legge nel browser: nell'HTML scritto durante la build resterebbe quello dell'ultima pubblicazione
+  const isHydrating = useIsHydrating();
+  const year = isHydrating ? "" : `${new Date().getFullYear()} `;
+
   return (
     <footer className="border-t border-white/5 bg-[#05070d] text-slate-400">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-2 lg:grid-cols-4">
@@ -63,7 +68,7 @@ function Footer() {
       </div>
       <div className="border-t border-white/5">
         <p className="mx-auto max-w-6xl px-6 py-6 text-xs text-slate-500">
-          © {new Date().getFullYear()} Riccardo Dev · Tutti i diritti riservati
+          © {year}Riccardo Dev · Tutti i diritti riservati
         </p>
       </div>
     </footer>

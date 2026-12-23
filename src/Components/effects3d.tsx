@@ -4,11 +4,11 @@ import {
   motion,
   useMotionTemplate,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
+import { usePrefersReducedMotion } from "../hooks/hydration";
 
 const spring = { stiffness: 180, damping: 18, mass: 0.6 };
 
@@ -35,7 +35,7 @@ export function TiltCard({
   radius?: string;
   perspective?: number;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(false);
 
@@ -102,7 +102,7 @@ export function ScrollPerspective({
   /** Inclinazione iniziale in gradi */
   from?: number;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });

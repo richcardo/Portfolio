@@ -8,6 +8,26 @@
   }
 }
 
+/* Ingresso dei testi in cima alla pagina: appaiono salendo. È in CSS, e non in JavaScript, perché così il testo
+   compare anche se il JavaScript non parte. Sta nel livello "components" perché le classi di Tailwind, come
+   [animation-delay:0.2s], possano cambiarne durata e ritardo. */
+@layer components {
+  .enter-up {
+    animation: enter-up 0.8s ease-in-out backwards;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .enter-up {
+      animation: none;
+    }
+  }
+}
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--enter-distance, 24px)) scale(var(--enter-scale, 1));
+  }
+}
+
 html {
   background-color: #05070d;
   color-scheme: dark;

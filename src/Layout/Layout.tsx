@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import Navbar from "../Components/Navbar";
@@ -8,10 +8,15 @@ import { SITE_URL, findPageSeo } from "../data/seo";
 export default function Layout() {
   const { pathname, hash } = useLocation();
 
-  // Al cambio pagina riparte dall'alto (tranne quando si punta a un'ancora)
+  // Al cambio pagina riparte dall'alto (tranne quando si punta a un'ancora). Non lo fa al primo caricamento:
+  // l'utente può aver già iniziato a scorrere prima che partisse il JavaScript, o aver ricaricato a metà pagina.
+  const address = pathname + hash;
+  const previousAddress = useRef(address);
   useEffect(() => {
+    if (previousAddress.current === address) return;
+    previousAddress.current = address;
     if (!hash) window.scrollTo(0, 0);
-  }, [pathname, hash]);
+  }, [address, hash]);
 
   // Il browser non ricarica l'HTML quando si cambia pagina: titolo, descrizione e canonical vanno aggiornati qui
   useEffect(() => {

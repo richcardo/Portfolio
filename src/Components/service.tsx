@@ -8,27 +8,41 @@ import { Reveal, SectionHeader } from "./ui";
 
 export type ServiceItem = { icon: LucideIcon; title: string; text: ReactNode };
 
-/** Pulsanti "Richiedi un preventivo" e WhatsApp. `whatsappMessage` è il testo già scritto quando si apre la chat. */
-export function QuoteButtons({ whatsappMessage }: { whatsappMessage: string }) {
+/**
+ * Pulsanti "Richiedi un preventivo" e WhatsApp. `whatsappMessage` è il testo già scritto quando si apre la chat.
+ * `startingPrice`, in euro, compare sotto i pulsanti; se è null o manca non si mostra nulla.
+ */
+export function QuoteButtons({
+  whatsappMessage,
+  startingPrice,
+}: {
+  whatsappMessage: string;
+  startingPrice?: number | null;
+}) {
   return (
-    <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-      <Link
-        to="/contact"
-        className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-slate-900 transition hover:bg-slate-200"
-      >
-        Richiedi un preventivo
-        <ArrowRight size={16} className="transition group-hover:translate-x-0.5" />
-      </Link>
-      <a
-        href={whatsappLink(whatsappMessage)}
-        target="_blank"
-        rel="noreferrer"
-        className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
-      >
-        <MessageCircle size={16} />
-        Scrivimi su WhatsApp
-      </a>
-    </div>
+    <>
+      <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <Link
+          to="/contact"
+          className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-slate-900 transition hover:bg-slate-200"
+        >
+          Richiedi un preventivo
+          <ArrowRight size={16} className="transition group-hover:translate-x-0.5" />
+        </Link>
+        <a
+          href={whatsappLink(whatsappMessage)}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
+        >
+          <MessageCircle size={16} />
+          Scrivimi su WhatsApp
+        </a>
+      </div>
+      {startingPrice && (
+        <p className="mt-5 text-center text-sm text-slate-300">A partire da {startingPrice.toLocaleString("it-IT")} €</p>
+      )}
+    </>
   );
 }
 

@@ -86,6 +86,12 @@ export const pages: PageSeo[] = [
     description:
       "Hai un sito da rinnovare o un gestionale da realizzare? Contatta Riccardo Cardia, sviluppatore web a Cagliari, via email, telefono o WhatsApp.",
   },
+  {
+    path: "/privacy",
+    title: "Privacy e cookie · Riccardo Cardia",
+    description:
+      "Quali dati raccoglie il sito di Riccardo Cardia quando mi scrivi o lo visiti, perché li uso, per quanto tempo li conservo e come chiederne la cancellazione.",
+  },
 ];
 
 /** Usata per gli indirizzi che non esistono: non compare nella sitemap. */

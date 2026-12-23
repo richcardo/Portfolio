@@ -1,16 +1,26 @@
 import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, CircleAlert, CircleCheck, Loader2, Mail, MessageCircle, Phone, Send } from "lucide-react";
 import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { GlassCard, GradientText, PageHero, Reveal } from "../Components/ui";
 import { contacts } from "../data/portfolio";
+import { recordContact } from "../measurement";
 
 type Status = "idle" | "sending" | "success" | "error";
 
-const emptyForm = { name: "", email: "", message: "" };
+const emptyForm = { name: "", email: "", phone: "", businessType: "", message: "" };
 
 type ContactForm = typeof emptyForm;
+
+const businessTypes = [
+  "Ristorante, pizzeria o pasticceria",
+  "Negozio",
+  "Studio professionale",
+  "Artigiano",
+  "Altro",
+];
 
 /**
  * Chiave di Web3Forms, il servizio che spedisce via email i messaggi del form.
@@ -25,7 +35,12 @@ async function sendContactMessage(form: ContactForm) {
   const body = new FormData();
   body.append("access_key", WEB3FORMS_ACCESS_KEY);
   body.append("subject", `Nuovo messaggio dal sito da ${form.name}`);
-  for (const [field, value] of Object.entries(form)) body.append(field, value);
+  body.append("name", form.name);
+  body.append("email", form.email);
+  // Web3Forms scrive nell'email il nome dei campi così com'è: per questo quelli facoltativi sono in italiano
+  if (form.phone) body.append("telefono", form.phone);
+  if (form.businessType) body.append("attività", form.businessType);
+  body.append("message", form.message);
 
   const response = await fetch("https://api.web3forms.com/submit", { method: "POST", body });
   const result: { success?: boolean; message?: string } = await response.json();
@@ -67,7 +82,7 @@ function Contact() {
   const [form, setForm] = useState(emptyForm);
   const [status, setStatus] = useState<Status>("idle");
 
-  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
@@ -77,6 +92,7 @@ function Contact() {
 
     try {
       await sendContactMessage(form);
+      recordContact("form");
       setStatus("success");
       setForm(emptyForm);
     } catch (error) {
@@ -94,7 +110,7 @@ function Contact() {
             Parliamo del tuo <GradientText>progetto.</GradientText>
           </>
         }
-        subtitle="Hai un'idea, un gestionale da realizzare o un sito da rinnovare? Lavoro a Cagliari, in Sardegna. Scrivimi: ti rispondo il prima possibile."
+        subtitle="Hai un'idea, un gestionale da realizzare o un sito da rinnovare? Lavoro a Cagliari, in Sardegna. Scrivimi: ti rispondo entro 24 ore nei giorni lavorativi."
       />
 
       <section id="contact" className="relative pb-24 md:pb-32">
@@ -149,7 +165,7 @@ function Contact() {
           <Reveal delay={0.1}>
             <GlassCard className="p-6 md:p-8">
               <h2 className="text-xl font-semibold text-white">Inviami un messaggio</h2>
-              <p className="mt-1 text-sm text-slate-500">Compila il modulo e ti ricontatterò via email.</p>
+              <p className="mt-1 text-sm text-slate-500">Ti rispondo entro 24 ore nei giorni lavorativi.</p>
 
               <form onSubmit={handleSubmit} className="mt-8 space-y-5">
                 <div className="grid gap-5 sm:grid-cols-2">
@@ -176,6 +192,34 @@ function Contact() {
                       placeholder="mario@email.it"
                       className={inputCls}
                     />
+                  </label>
+                  <label className="block">
+                    <span className="mb-2 block text-xs font-medium text-slate-400">Telefono (facoltativo)</span>
+                    <input
+                      type="tel"
+                      name="phone"
+                      autoComplete="tel"
+                      value={form.phone}
+                      onChange={handleChange}
+                      placeholder="333 123 4567"
+                      className={inputCls}
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="mb-2 block text-xs font-medium text-slate-400">Tipo di attività (facoltativo)</span>
+                    <select
+                      name="businessType"
+                      value={form.businessType}
+                      onChange={handleChange}
+                      className={`${inputCls} h-[46px] ${form.businessType ? "" : "text-slate-500!"}`}
+                    >
+                      <option value="">Scegli</option>
+                      {businessTypes.map((type) => (
+                        <option key={type} value={type} className="bg-[#0b0f1a] text-white">
+                          {type}
+                        </option>
+                      ))}
+                    </select>
                   </label>
                 </div>
                 <label className="block">
@@ -206,6 +250,13 @@ function Contact() {
                     </>
                   )}
                 </button>
+                <p className="text-xs leading-relaxed text-slate-400">
+                  Uso questi dati solo per risponderti. Leggi l'
+                  <Link to="/privacy" className="text-sky-300 underline underline-offset-4 transition hover:text-white">
+                    informativa privacy
+                  </Link>
+                  .
+                </p>
 
                 <AnimatePresence mode="wait">
                   {status === "success" && (
@@ -217,7 +268,7 @@ function Contact() {
                       role="status"
                       className="flex items-center gap-2 rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-300"
                     >
-                      <CircleCheck size={16} /> Messaggio inviato! Ti risponderò al più presto.
+                      <CircleCheck size={16} /> Messaggio inviato! Ti rispondo entro 24 ore nei giorni lavorativi.
                     </motion.p>
                   )}
                   {status === "error" && (

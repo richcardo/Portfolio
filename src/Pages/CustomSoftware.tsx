@@ -23,6 +23,7 @@ import {
   type ServiceItem,
 } from "../Components/service";
 import { GradientText, PageHero, Reveal, SectionHeader } from "../Components/ui";
+import { startingPrices } from "../data/business";
 
 const WHATSAPP_MESSAGE = "Ciao Riccardo, vorrei informazioni su un gestionale per la mia attività.";
 
@@ -121,7 +122,7 @@ export default function CustomSoftware() {
         }
         subtitle="Ordini sul quaderno, clienti su Excel, appuntamenti su WhatsApp. Metto tutto in un unico programma, costruito su come lavori tu."
       >
-        <QuoteButtons whatsappMessage={WHATSAPP_MESSAGE} />
+        <QuoteButtons whatsappMessage={WHATSAPP_MESSAGE} startingPrice={startingPrices.customSoftware} />
       </PageHero>
 
       <ServiceSection>

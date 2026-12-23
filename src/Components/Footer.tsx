@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
 import { Code2 } from "lucide-react";
+import { vatNumber } from "../data/business";
 import { contacts } from "../data/portfolio";
 import { useIsHydrating } from "../hooks/hydration";
+import { isMeasurementConfigured, openCookieBanner } from "../measurement";
 
 const socials = [
   { href: contacts.github, label: "GitHub", icon: FaGithub },
@@ -67,9 +69,18 @@ function Footer() {
         </div>
       </div>
       <div className="border-t border-white/5">
-        <p className="mx-auto max-w-6xl px-6 py-6 text-xs text-slate-500">
-          © {year}Riccardo Dev · Tutti i diritti riservati
-        </p>
+        <div className="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-2 px-6 py-6 text-xs text-slate-400">
+          <p>
+            © {year}Riccardo Dev · Tutti i diritti riservati
+            {vatNumber && ` · P. IVA ${vatNumber}`}
+          </p>
+          <Link to="/privacy" className="transition hover:text-white">Privacy e cookie</Link>
+          {isMeasurementConfigured && (
+            <button type="button" onClick={openCookieBanner} className="cursor-pointer transition hover:text-white">
+              Preferenze cookie
+            </button>
+          )}
+        </div>
       </div>
     </footer>
   );

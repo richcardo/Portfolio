@@ -11,7 +11,7 @@ export const SITE_URL = "https://www.cardiariccardodev.app";
 export const profileLinks = {
   github: "https://github.com/richcardo",
   linkedin: "https://www.linkedin.com/in/riccardo-cardia-webdeveloper/",
-  instagram: "https://www.instagram.com/riccardocardia1/",
+  instagram: "https://www.instagram.com/riccardocardia.dev/",
 };
 
 export type PageSeo = {

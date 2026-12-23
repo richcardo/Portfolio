@@ -52,8 +52,9 @@ export function useEntranceOnScroll<T extends HTMLElement>({
         if (!entry.isIntersecting) return;
         observer.disconnect();
         restoreStyle();
-        // Con un solo fotogramma il browser anima da `hidden` all'aspetto normale dell'elemento
-        animation = element.animate([hidden], {
+        // Anima da `hidden` all'aspetto normale dell'elemento. `offset: 0` indica il fotogramma iniziale:
+        // senza, il browser considera l'unico fotogramma come finale e l'elemento sparisce invece di apparire.
+        animation = element.animate([{ ...hidden, offset: 0 }], {
           duration: duration * 1000,
           delay: delay * 1000,
           easing,

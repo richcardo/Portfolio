@@ -1,10 +1,11 @@
-import { Link } from "react-router-dom";
 import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
 import { Code2 } from "lucide-react";
 import { vatNumber } from "../data/business";
 import { contacts } from "../data/portfolio";
 import { useIsHydrating } from "../hooks/hydration";
+import { useLanguage } from "../i18n/useLanguage";
 import { isMeasurementConfigured, openCookieBanner } from "../measurement";
+import PageLink from "./PageLink";
 
 const socials = [
   { href: contacts.github, label: "GitHub", icon: FaGithub },
@@ -14,6 +15,7 @@ const socials = [
 
 function Footer() {
   // L'anno si legge nel browser: nell'HTML scritto durante la build resterebbe quello dell'ultima pubblicazione
+  const { t } = useLanguage();
   const isHydrating = useIsHydrating();
   const year = isHydrating ? "" : `${new Date().getFullYear()} `;
 
@@ -21,32 +23,59 @@ function Footer() {
     <footer className="border-t border-white/5 bg-[#05070d] text-slate-400">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Link to="/" className="flex items-center gap-2.5">
+          <PageLink to="/" className="flex items-center gap-2.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-linear-to-br from-sky-400 to-indigo-500 text-white">
               <Code2 size={17} strokeWidth={2.5} />
             </span>
             <span className="text-base font-semibold text-white">Riccardo Dev</span>
-          </Link>
+          </PageLink>
           <p className="mt-4 max-w-xs text-sm leading-relaxed">
-            Sviluppatore web a Cagliari, in Sardegna. Siti, e-commerce e gestionali su misura per le attività locali.
+            {t(
+              "Sviluppatore web a Cagliari, in Sardegna. Siti, e-commerce e gestionali su misura per le attività locali.",
+              "Web developer in Cagliari, Sardinia. Websites, online stores and custom software for local businesses.",
+            )}
           </p>
         </div>
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Servizi</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">{t("Servizi", "Services")}</p>
           <ul className="mt-4 space-y-2 text-sm">
-            <li><Link to="/gestionali-su-misura-cagliari" className="transition hover:text-white">Gestionali su misura</Link></li>
-            <li><Link to="/siti-web-ristoranti-cagliari" className="transition hover:text-white">Siti web per ristoranti</Link></li>
+            <li>
+              <PageLink to="/gestionali-su-misura-cagliari" className="transition hover:text-white">
+                {t("Gestionali su misura", "Custom software")}
+              </PageLink>
+            </li>
+            <li>
+              <PageLink to="/siti-web-ristoranti-cagliari" className="transition hover:text-white">
+                {t("Siti web per ristoranti", "Restaurant websites")}
+              </PageLink>
+            </li>
           </ul>
         </div>
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Navigazione</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">{t("Navigazione", "Pages")}</p>
           <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
-            <li><Link to="/" className="transition hover:text-white">Home</Link></li>
-            <li><Link to="/projects" className="transition hover:text-white">Progetti</Link></li>
-            <li><Link to="/delivery-system" className="transition hover:text-white">PizzaTrack</Link></li>
-            <li><Link to="/contact" className="transition hover:text-white">Contatti</Link></li>
+            <li>
+              <PageLink to="/" className="transition hover:text-white">
+                Home
+              </PageLink>
+            </li>
+            <li>
+              <PageLink to="/projects" className="transition hover:text-white">
+                {t("Progetti", "Projects")}
+              </PageLink>
+            </li>
+            <li>
+              <PageLink to="/delivery-system" className="transition hover:text-white">
+                PizzaTrack
+              </PageLink>
+            </li>
+            <li>
+              <PageLink to="/contact" className="transition hover:text-white">
+                {t("Contatti", "Contact")}
+              </PageLink>
+            </li>
           </ul>
         </div>
 
@@ -71,13 +100,15 @@ function Footer() {
       <div className="border-t border-white/5">
         <div className="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-2 px-6 py-6 text-xs text-slate-400">
           <p>
-            © {year}Riccardo Dev · Tutti i diritti riservati
-            {vatNumber && ` · P. IVA ${vatNumber}`}
+            © {year}Riccardo Dev · {t("Tutti i diritti riservati", "All rights reserved")}
+            {vatNumber && ` · ${t("P. IVA", "VAT no.")} ${vatNumber}`}
           </p>
-          <Link to="/privacy" className="transition hover:text-white">Privacy e cookie</Link>
+          <PageLink to="/privacy" className="transition hover:text-white">
+            {t("Privacy e cookie", "Privacy and cookies")}
+          </PageLink>
           {isMeasurementConfigured && (
             <button type="button" onClick={openCookieBanner} className="cursor-pointer transition hover:text-white">
-              Preferenze cookie
+              {t("Preferenze cookie", "Cookie preferences")}
             </button>
           )}
         </div>

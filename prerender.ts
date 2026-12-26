@@ -30,7 +30,7 @@ export const headingsOf = (html: string) =>
 
 /**
  * Interrompe la build se una pagina non è leggibile senza JavaScript o ha meta tag ripetuti.
- * `notFoundHeading` è l'H1 della pagina 404: compare se un indirizzo di seo.ts non ha una route in AppRoutes.tsx.
+ * `notFoundHeading` è l'H1 della pagina 404: compare se un indirizzo di src/i18n/paths.ts non ha una route in AppRoutes.tsx.
  */
 export function assertReadableWithoutJavaScript(path: string, html: string, notFoundHeading: string) {
   const problems: string[] = []

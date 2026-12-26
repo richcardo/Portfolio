@@ -1,14 +1,20 @@
-import { Link } from "react-router-dom";
+import PageLink from "../Components/PageLink";
 import { PageHero } from "../Components/ui";
+import { useLanguage } from "../i18n/useLanguage";
 
 export default function NotFound() {
+  const { t } = useLanguage();
   return (
     <>
-      <PageHero eyebrow="Errore 404" title="Pagina non trovata." subtitle="L'indirizzo che hai aperto non esiste." />
+      <PageHero
+        eyebrow={t("Errore 404", "Error 404")}
+        title={t("Pagina non trovata.", "Page not found.")}
+        subtitle={t("L'indirizzo che hai aperto non esiste.", "The address you opened does not exist.")}
+      />
       <p className="pb-32 text-center">
-        <Link to="/" className="text-sky-300 transition hover:text-white">
-          Torna alla home
-        </Link>
+        <PageLink to="/" className="text-sky-300 transition hover:text-white">
+          {t("Torna alla home", "Back to the home page")}
+        </PageLink>
       </p>
     </>
   );

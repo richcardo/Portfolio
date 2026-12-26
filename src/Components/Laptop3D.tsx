@@ -1,10 +1,12 @@
 import { motion, useTransform, type MotionValue } from "framer-motion";
 import { Code2 } from "lucide-react";
+import { useLanguage } from "../i18n/useLanguage";
 
 const KEY_COUNT = 70; // 5 file da 14 tasti
 
 /** Codice mostrato sullo schermo del portatile. */
 function CodeOnScreen() {
+  const { t } = useLanguage();
   const k = "text-violet-300"; // keyword
   const p = "text-sky-300"; // property
   const s = "text-emerald-300"; // string
@@ -19,12 +21,12 @@ function CodeOnScreen() {
       </div>
       <pre className="mt-3 text-left font-mono text-[11px] leading-5 text-slate-300">
         <span className={k}>const</span> riccardo = {"{"}
-        {"\n  "}<span className={p}>nome</span>: <span className={s}>"Riccardo Cardia"</span>,
-        {"\n  "}<span className={p}>lavoro</span>: <span className={s}>"Sviluppatore web"</span>,
-        {"\n  "}<span className={p}>zona</span>: <span className={s}>"Cagliari"</span>,
-        {"\n  "}<span className={p}>realizzo</span>: [<span className={s}>"siti"</span>,{" "}
-        <span className={s}>"e-commerce"</span>, <span className={s}>"gestionali"</span>],
-        {"\n  "}<span className={p}>per</span>: <span className={s}>"la tua attività"</span>,
+        {"\n  "}<span className={p}>{t("nome", "name")}</span>: <span className={s}>"Riccardo Cardia"</span>,
+        {"\n  "}<span className={p}>{t("lavoro", "job")}</span>: <span className={s}>"{t("Sviluppatore web", "Web developer")}"</span>,
+        {"\n  "}<span className={p}>{t("zona", "based")}</span>: <span className={s}>"Cagliari"</span>,
+        {"\n  "}<span className={p}>{t("realizzo", "builds")}</span>: [<span className={s}>"{t("siti", "sites")}"</span>,{" "}
+        <span className={s}>"e-commerce"</span>, <span className={s}>"{t("gestionali", "software")}"</span>],
+        {"\n  "}<span className={p}>{t("per", "for")}</span>: <span className={s}>"{t("la tua attività", "your business")}"</span>,
         {"\n};"}
       </pre>
     </>

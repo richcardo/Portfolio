@@ -1,11 +1,13 @@
 import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
-import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, CircleAlert, CircleCheck, Loader2, Mail, MessageCircle, Phone, Send } from "lucide-react";
 import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { GlassCard, GradientText, PageHero, Reveal } from "../Components/ui";
+import PageLink from "../Components/PageLink";
 import { contacts } from "../data/portfolio";
+import type { Translate } from "../i18n/language";
+import { useLanguage } from "../i18n/useLanguage";
 import { recordContact } from "../measurement";
 
 type Status = "idle" | "sending" | "success" | "error";
@@ -14,12 +16,16 @@ const emptyForm = { name: "", email: "", phone: "", businessType: "", message: "
 
 type ContactForm = typeof emptyForm;
 
-const businessTypes = [
-  "Ristorante, pizzeria o pasticceria",
-  "Negozio",
-  "Studio professionale",
-  "Artigiano",
-  "Altro",
+/** `value` è il testo che arriva nell'email, sempre in italiano. `label` è quello mostrato a chi compila il form. */
+const businessTypes = (t: Translate) => [
+  {
+    value: "Ristorante, pizzeria o pasticceria",
+    label: t("Ristorante, pizzeria o pasticceria", "Restaurant, pizzeria or pastry shop"),
+  },
+  { value: "Negozio", label: t("Negozio", "Shop") },
+  { value: "Studio professionale", label: t("Studio professionale", "Professional office") },
+  { value: "Artigiano", label: t("Artigiano", "Artisan") },
+  { value: "Altro", label: t("Altro", "Other") },
 ];
 
 /**
@@ -47,7 +53,7 @@ async function sendContactMessage(form: ContactForm) {
   if (!response.ok || !result.success) throw new Error(`Web3Forms ${response.status}: ${result.message}`);
 }
 
-const channels = [
+const channels = (t: Translate) => [
   {
     icon: Mail,
     label: "Email",
@@ -56,14 +62,14 @@ const channels = [
   },
   {
     icon: Phone,
-    label: "Telefono",
+    label: t("Telefono", "Phone"),
     value: contacts.phone,
     href: contacts.phoneHref,
   },
   {
     icon: MessageCircle,
     label: "WhatsApp",
-    value: "Scrivimi su WhatsApp",
+    value: t("Scrivimi su WhatsApp", "Message me on WhatsApp"),
     href: contacts.whatsapp,
     external: true,
   },
@@ -79,6 +85,7 @@ const inputCls =
   "w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-sky-400/50 focus:bg-white/[0.05] focus:ring-4 focus:ring-sky-400/10";
 
 function Contact() {
+  const { t } = useLanguage();
   const [form, setForm] = useState(emptyForm);
   const [status, setStatus] = useState<Status>("idle");
 
@@ -104,21 +111,24 @@ function Contact() {
   return (
     <>
       <PageHero
-        eyebrow="Contatti"
+        eyebrow={t("Contatti", "Contact")}
         title={
           <>
-            Parliamo del tuo <GradientText>progetto.</GradientText>
+            {t("Parliamo del tuo", "Let's talk about your")} <GradientText>{t("progetto.", "project.")}</GradientText>
           </>
         }
-        subtitle="Hai un'idea, un gestionale da realizzare o un sito da rinnovare? Lavoro a Cagliari, in Sardegna. Scrivimi: ti rispondo entro 24 ore nei giorni lavorativi."
+        subtitle={t(
+          "Hai un'idea, un gestionale da realizzare o un sito da rinnovare? Lavoro a Cagliari, in Sardegna. Scrivimi: ti rispondo entro 24 ore nei giorni lavorativi.",
+          "Do you have an idea, a program to build or a website to renew? I work in Cagliari, Sardinia. Write to me: I reply within 24 hours on working days.",
+        )}
       />
 
       <section id="contact" className="relative pb-24 md:pb-32">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-6 lg:grid-cols-[1fr_1.4fr]">
           {/* Canali */}
           <div className="flex flex-col gap-4">
-            {channels.map((c, i) => (
-              <Reveal key={c.label} delay={i * 0.08}>
+            {channels(t).map((c, i) => (
+              <Reveal key={c.href} delay={i * 0.08}>
                 <a
                   href={c.href}
                   target={c.external ? "_blank" : undefined}
@@ -142,7 +152,7 @@ function Contact() {
 
             <Reveal delay={0.24}>
               <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
-                <p className="text-xs text-slate-500">Seguimi sui social</p>
+                <p className="text-xs text-slate-500">{t("Seguimi sui social", "Follow me on social media")}</p>
                 <div className="mt-3 flex gap-3">
                   {socials.map((s) => (
                     <a
@@ -164,20 +174,22 @@ function Contact() {
           {/* Form */}
           <Reveal delay={0.1}>
             <GlassCard className="p-6 md:p-8">
-              <h2 className="text-xl font-semibold text-white">Inviami un messaggio</h2>
-              <p className="mt-1 text-sm text-slate-500">Ti rispondo entro 24 ore nei giorni lavorativi.</p>
+              <h2 className="text-xl font-semibold text-white">{t("Inviami un messaggio", "Send me a message")}</h2>
+              <p className="mt-1 text-sm text-slate-500">
+                {t("Ti rispondo entro 24 ore nei giorni lavorativi.", "I reply within 24 hours on working days.")}
+              </p>
 
               <form onSubmit={handleSubmit} className="mt-8 space-y-5">
                 <div className="grid gap-5 sm:grid-cols-2">
                   <label className="block">
-                    <span className="mb-2 block text-xs font-medium text-slate-400">Nome</span>
+                    <span className="mb-2 block text-xs font-medium text-slate-400">{t("Nome", "Name")}</span>
                     <input
                       type="text"
                       name="name"
                       required
                       value={form.name}
                       onChange={handleChange}
-                      placeholder="Mario Rossi"
+                      placeholder={t("Mario Rossi", "John Smith")}
                       className={inputCls}
                     />
                   </label>
@@ -189,48 +201,52 @@ function Contact() {
                       required
                       value={form.email}
                       onChange={handleChange}
-                      placeholder="mario@email.it"
+                      placeholder={t("mario@email.it", "john@email.com")}
                       className={inputCls}
                     />
                   </label>
                   <label className="block">
-                    <span className="mb-2 block text-xs font-medium text-slate-400">Telefono (facoltativo)</span>
+                    <span className="mb-2 block text-xs font-medium text-slate-400">
+                      {t("Telefono (facoltativo)", "Phone (optional)")}
+                    </span>
                     <input
                       type="tel"
                       name="phone"
                       autoComplete="tel"
                       value={form.phone}
                       onChange={handleChange}
-                      placeholder="333 123 4567"
+                      placeholder={t("333 123 4567", "+39 333 123 4567")}
                       className={inputCls}
                     />
                   </label>
                   <label className="block">
-                    <span className="mb-2 block text-xs font-medium text-slate-400">Tipo di attività (facoltativo)</span>
+                    <span className="mb-2 block text-xs font-medium text-slate-400">
+                      {t("Tipo di attività (facoltativo)", "Type of business (optional)")}
+                    </span>
                     <select
                       name="businessType"
                       value={form.businessType}
                       onChange={handleChange}
                       className={`${inputCls} h-[46px] ${form.businessType ? "" : "text-slate-500!"}`}
                     >
-                      <option value="">Scegli</option>
-                      {businessTypes.map((type) => (
-                        <option key={type} value={type} className="bg-[#0b0f1a] text-white">
-                          {type}
+                      <option value="">{t("Scegli", "Choose")}</option>
+                      {businessTypes(t).map(({ value, label }) => (
+                        <option key={value} value={value} className="bg-[#0b0f1a] text-white">
+                          {label}
                         </option>
                       ))}
                     </select>
                   </label>
                 </div>
                 <label className="block">
-                  <span className="mb-2 block text-xs font-medium text-slate-400">Messaggio</span>
+                  <span className="mb-2 block text-xs font-medium text-slate-400">{t("Messaggio", "Message")}</span>
                   <textarea
                     name="message"
                     required
                     rows={6}
                     value={form.message}
                     onChange={handleChange}
-                    placeholder="Raccontami il tuo progetto..."
+                    placeholder={t("Raccontami il tuo progetto...", "Tell me about your project...")}
                     className={`${inputCls} resize-none`}
                   />
                 </label>
@@ -242,19 +258,25 @@ function Contact() {
                 >
                   {status === "sending" ? (
                     <>
-                      <Loader2 size={16} className="animate-spin" /> Invio in corso...
+                      <Loader2 size={16} className="animate-spin" /> {t("Invio in corso...", "Sending...")}
                     </>
                   ) : (
                     <>
-                      <Send size={16} /> Invia messaggio
+                      <Send size={16} /> {t("Invia messaggio", "Send message")}
                     </>
                   )}
                 </button>
                 <p className="text-xs leading-relaxed text-slate-400">
-                  Uso questi dati solo per risponderti. Leggi l'
-                  <Link to="/privacy" className="text-sky-300 underline underline-offset-4 transition hover:text-white">
-                    informativa privacy
-                  </Link>
+                  {t(
+                    "Uso questi dati solo per risponderti. Leggi l'",
+                    "I only use this information to reply to you. Read the ",
+                  )}
+                  <PageLink
+                    to="/privacy"
+                    className="text-sky-300 underline underline-offset-4 transition hover:text-white"
+                  >
+                    {t("informativa privacy", "privacy policy")}
+                  </PageLink>
                   .
                 </p>
 
@@ -268,7 +290,11 @@ function Contact() {
                       role="status"
                       className="flex items-center gap-2 rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-300"
                     >
-                      <CircleCheck size={16} /> Messaggio inviato! Ti rispondo entro 24 ore nei giorni lavorativi.
+                      <CircleCheck size={16} />{" "}
+                      {t(
+                        "Messaggio inviato! Ti rispondo entro 24 ore nei giorni lavorativi.",
+                        "Message sent! I will reply within 24 hours on working days.",
+                      )}
                     </motion.p>
                   )}
                   {status === "error" && (
@@ -280,7 +306,11 @@ function Contact() {
                       role="alert"
                       className="flex items-center gap-2 rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-300"
                     >
-                      <CircleAlert size={16} /> Errore nell'invio. Riprova o scrivimi direttamente via email.
+                      <CircleAlert size={16} />{" "}
+                      {t(
+                        "Errore nell'invio. Riprova o scrivimi direttamente via email.",
+                        "The message was not sent. Try again or email me directly.",
+                      )}
                     </motion.p>
                   )}
                 </AnimatePresence>

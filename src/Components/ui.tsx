@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import type { ProjectLabel } from "../data/projects";
 import { useEntranceOnScroll } from "../hooks/useEntranceOnScroll";
 
 const REVEAL_HIDDEN = { opacity: "0", transform: "translateY(32px)" };
@@ -135,7 +134,7 @@ export function GradientText({ children }: { children: ReactNode }) {
 }
 
 /** Etichetta che dice per chi è nato un progetto: prodotto proprio, progetto personale, concept o cliente. */
-export function ProjectLabelBadge({ label }: { label: ProjectLabel }) {
+export function ProjectLabelBadge({ label }: { label: string }) {
   return (
     <span className="rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-0.5 text-[11px] font-medium text-slate-200">
       {label}

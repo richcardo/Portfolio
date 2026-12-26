@@ -1,4 +1,7 @@
+import type { ReactElement } from "react";
 import { Routes, Route } from "react-router-dom";
+import { languages } from "./i18n/language";
+import { pagePaths, pathInLanguage, type PagePath } from "./i18n/paths";
 import Layout from "./Layout/Layout";
 import Home from "./Pages/Home";
 import Contact from "./Pages/Contact";
@@ -10,19 +13,34 @@ import RestaurantWebsites from "./Pages/RestaurantWebsites";
 import Privacy from "./Pages/Privacy";
 import NotFound from "./Pages/NotFound";
 
-/** Le pagine del sito. Usate sia nel browser (App.tsx) sia durante la build (entry-server.tsx). */
+const pageElements: Record<PagePath, ReactElement> = {
+  "/": <Home />,
+  "/projects": <Projects />,
+  "/projects/sito-pizzeria": <ProjectDetail slug="sito-pizzeria" />,
+  "/projects/sito-pasticceria": <ProjectDetail slug="sito-pasticceria" />,
+  "/projects/velluto": <ProjectDetail slug="velluto" />,
+  "/contact": <Contact />,
+  "/delivery-system": <DeliverySystem />,
+  "/gestionali-su-misura-cagliari": <CustomSoftware />,
+  "/siti-web-ristoranti-cagliari": <RestaurantWebsites />,
+  "/privacy": <Privacy />,
+};
+
+/**
+ * Le pagine del sito, in italiano e in inglese. Usate sia nel browser (App.tsx) sia durante la build (entry-server.tsx).
+ * Le due versioni usano lo stesso componente e lo stesso Layout: cambiando lingua React aggiorna i testi senza
+ * ricreare la pagina, quindi per esempio resta quello che si è già scritto nel form di contatto.
+ */
 export default function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path="projects" element={<Projects />} />
-        <Route path="projects/:slug" element={<ProjectDetail />} />
-        <Route path="contact" element={<Contact />} />
-        <Route path="delivery-system" element={<DeliverySystem />} />
-        <Route path="gestionali-su-misura-cagliari" element={<CustomSoftware />} />
-        <Route path="siti-web-ristoranti-cagliari" element={<RestaurantWebsites />} />
-        <Route path="privacy" element={<Privacy />} />
+        {languages.flatMap((language) =>
+          pagePaths.map((page) => {
+            const path = pathInLanguage(page, language);
+            return <Route key={path} path={path} element={pageElements[page]} />;
+          }),
+        )}
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

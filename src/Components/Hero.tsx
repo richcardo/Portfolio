@@ -1,9 +1,10 @@
 import { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
 import { useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { usePrefersReducedMotion } from "../hooks/hydration";
+import { useLanguage } from "../i18n/useLanguage";
 import Laptop3D from "./Laptop3D";
+import PageLink from "./PageLink";
 import { GradientText, GridBackground } from "./ui";
 
 /** Apertura del portatile al caricamento della pagina: 0 = chiuso, 1 = aperto. */
@@ -20,6 +21,7 @@ const INITIAL_OPENING = 0.35;
  * Se l'utente ha chiesto di ridurre le animazioni, il portatile è già aperto e resta fermo.
  */
 export default function Hero() {
+  const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const reduceMotion = usePrefersReducedMotion();
@@ -60,37 +62,46 @@ export default function Hero() {
           <div className="w-full text-center lg:text-left">
             <span className="mb-8 hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs text-slate-300 md:inline-flex">
               <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
-              Per le attività locali
+              {t("Per le attività locali", "For local businesses")}
             </span>
 
             <h1 className="text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-5xl xl:text-[56px]">
-              Siti web e gestionali su misura{" "}
+              {t("Siti web e gestionali su misura", "Custom websites and software")}{" "}
               <span className="sm:whitespace-nowrap">
-                <GradientText>per la tua attività</GradientText>
+                <GradientText>{t("per la tua attività", "for your business")}</GradientText>
               </span>
             </h1>
 
             <p className="mx-auto mt-4 max-w-[580px] text-pretty text-base text-slate-400 md:mt-6 md:text-lg md:leading-relaxed lg:mx-0 lg:max-w-[540px]">
-              Sono <strong className="font-semibold text-white">Riccardo Cardia</strong>, sviluppatore web a Cagliari.
-              Realizzo siti, <span className="whitespace-nowrap">e-commerce</span> e gestionali che ti fanno risparmiare
-              tempo e trovare clienti.
+              {t(
+                <>
+                  Sono <strong className="font-semibold text-white">Riccardo Cardia</strong>, sviluppatore web a
+                  Cagliari. Realizzo siti, <span className="whitespace-nowrap">e-commerce</span> e gestionali che ti
+                  fanno risparmiare tempo e trovare clienti.
+                </>,
+                <>
+                  I'm <strong className="font-semibold text-white">Riccardo Cardia</strong>, a web developer in
+                  Cagliari, Sardinia. I build websites, online stores and business software that save you time and bring
+                  in customers.
+                </>,
+              )}
             </p>
 
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row md:mt-10 lg:justify-start">
-              <Link
+              <PageLink
                 to="/contact"
                 className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-slate-900 transition hover:bg-slate-200"
               >
-                Parliamo del tuo progetto
+                {t("Parliamo del tuo progetto", "Let's talk about your project")}
                 <ArrowRight size={16} className="transition group-hover:translate-x-0.5" />
-              </Link>
-              <Link
+              </PageLink>
+              <PageLink
                 to="/projects"
                 className="group inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 text-sm font-semibold text-white transition hover:bg-white/[0.08]"
               >
-                Guarda i progetti
+                {t("Guarda i progetti", "See my projects")}
                 <ArrowRight size={16} className="transition group-hover:translate-x-0.5" />
-              </Link>
+              </PageLink>
             </div>
           </div>
 

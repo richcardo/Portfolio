@@ -14,6 +14,7 @@ import figma from "../../public/5968242.png";
 import postman from "../../public/5968381.png";
 import supabase from "../../public/supabase.png";
 
+import { inEachLanguage } from "../i18n/language";
 import { profileLinks } from "./seo";
 import fullStackCert from "../../public/riccardo-cardia-1.png";
 import reactCert from "../../public/riccardo-cardia_pages-to-jpg-0001.jpg";
@@ -58,21 +59,21 @@ export type SkillName = (typeof skills)[number]["name"];
 
 /* --------------------------------------------------------------- Formazione */
 
-export const certifications = [
+export const certifications = inEachLanguage((t) => [
   {
     title: "Full Stack Web Developer",
     issuer: "Aulab Hackademy",
-    detail: "Corso di 400 ore",
-    date: "Giugno 2024",
-    topics: ["HTML", "CSS", "JavaScript", "PHP", "Laravel", "Metodologie Agili"],
+    detail: t("Corso di 400 ore", "400-hour course"),
+    date: t("Giugno 2024", "June 2024"),
+    topics: ["HTML", "CSS", "JavaScript", "PHP", "Laravel", t("Metodologie Agili", "Agile methodologies")],
     image: fullStackCert,
   },
   {
-    title: "Specializzazione React JS",
+    title: t("Specializzazione React JS", "React JS specialization"),
     issuer: "Aulab Hackademy",
-    detail: "Corso di 36 ore",
-    date: "Maggio 2026",
-    topics: ["React", "Atomic Design", "Gestione dello stato", "Tailwind CSS", "API & Async"],
+    detail: t("Corso di 36 ore", "36-hour course"),
+    date: t("Maggio 2026", "May 2026"),
+    topics: ["React", "Atomic Design", t("Gestione dello stato", "State management"), "Tailwind CSS", "API & Async"],
     image: reactCert,
   },
-];
+]);

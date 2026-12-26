@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Code2 } from "lucide-react";
 import { skills } from "../data/portfolio";
 import type { Project } from "../data/projects";
+import { useLanguage } from "../i18n/useLanguage";
 import BrowserFrame from "./BrowserFrame";
+import PageLink from "./PageLink";
 import ProjectPicture from "./ProjectPicture";
 import { ProjectLabelBadge } from "./ui";
 
@@ -30,11 +31,12 @@ function LogoCover({ project }: { project: Project }) {
 
 /** Pulsante della card. `after:inset-0` estende l'area cliccabile a tutta la card. */
 function CardLink({ project }: { project: Project }) {
+  const { t } = useLanguage();
   const { link, title } = project;
   if (!link)
     return (
       <p className="rounded-xl border border-dashed border-white/10 px-4 py-2.5 text-center text-sm text-slate-400">
-        Demo non disponibile online
+        {t("Demo non disponibile online", "No online demo available")}
       </p>
     );
 
@@ -43,10 +45,10 @@ function CardLink({ project }: { project: Project }) {
 
   if (link.type === "page")
     return (
-      <Link to={link.to} className={className}>
-        {link.text ?? `Scopri ${title}`}
+      <PageLink to={link.to} className={className}>
+        {link.text ?? t(`Scopri ${title}`, `Discover ${title}`)}
         <ArrowRight size={15} className="transition group-hover:translate-x-0.5" />
-      </Link>
+      </PageLink>
     );
 
   const external = (icon: ReactNode, text: string) => (
@@ -57,11 +59,12 @@ function CardLink({ project }: { project: Project }) {
     </a>
   );
   return link.type === "code"
-    ? external(<Code2 size={15} />, "Guarda il codice su GitHub")
-    : external(null, `Visita il sito di ${title}`);
+    ? external(<Code2 size={15} />, t("Guarda il codice su GitHub", "See the code on GitHub"))
+    : external(null, t(`Visita il sito di ${title}`, `Visit the ${title} website`));
 }
 
 export default function ProjectCard({ project }: { project: Project }) {
+  const { t } = useLanguage();
   const visibleLogos = project.logos.slice(0, 5);
   const hiddenLogos = project.logos.length - visibleLogos.length;
   const hoverStyle = project.link
@@ -94,13 +97,13 @@ export default function ProjectCard({ project }: { project: Project }) {
 
         <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-400">{project.description}</p>
 
-        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Tecnologie principali">
-          {project.tags.map((t) => (
+        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={t("Tecnologie principali", "Main technologies")}>
+          {project.tags.map((tag) => (
             <li
-              key={t}
+              key={tag}
               className="rounded-full border border-sky-400/20 bg-sky-400/10 px-2.5 py-0.5 text-[11px] font-medium text-sky-200"
             >
-              {t}
+              {tag}
             </li>
           ))}
         </ul>
@@ -115,7 +118,7 @@ export default function ProjectCard({ project }: { project: Project }) {
                 >
                   <img
                     src={skills.find((s) => s.name === name)?.logo}
-                    alt={`Logo ${name}`}
+                    alt={t(`Logo ${name}`, `${name} logo`)}
                     width={24}
                     height={24}
                     loading="lazy"
@@ -125,7 +128,11 @@ export default function ProjectCard({ project }: { project: Project }) {
                 </span>
               ))}
             </div>
-            {hiddenLogos > 0 && <span className="text-xs text-slate-400">+{hiddenLogos} tecnologie</span>}
+            {hiddenLogos > 0 && (
+              <span className="text-xs text-slate-400">
+                +{hiddenLogos} {t("tecnologie", "technologies")}
+              </span>
+            )}
           </div>
           <CardLink project={project} />
         </div>

@@ -1,8 +1,10 @@
 import { skills } from "../data/portfolio";
+import { useLanguage } from "../i18n/useLanguage";
 import { SectionHeader } from "./ui";
 
 /** Nastro infinito con i loghi delle tecnologie. */
 export default function Slider({ withHeader = true }: { withHeader?: boolean }) {
+  const { t } = useLanguage();
   const loop = [...skills, ...skills];
 
   return (
@@ -11,7 +13,7 @@ export default function Slider({ withHeader = true }: { withHeader?: boolean }) 
         <div className="px-6">
           <SectionHeader
             eyebrow="Skills"
-            title="Le tecnologie che uso ogni giorno."
+            title={t("Le tecnologie che uso ogni giorno.", "The technologies I use every day.")}
           />
         </div>
       )}

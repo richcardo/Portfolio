@@ -1,37 +1,61 @@
-import { Link } from "react-router-dom";
-import { ArrowRight, ClipboardList, MessageCircle, ShoppingCart, Store } from "lucide-react";
+import { ArrowRight, ClipboardList, MessageCircle, ShoppingCart, Store, type LucideIcon } from "lucide-react";
 import Hero from "../Components/Hero";
+import PageLink from "../Components/PageLink";
 import ProjectCard from "../Components/ProjectCard";
 import { Reveal, SectionHeader } from "../Components/ui";
 import { contacts, skills } from "../data/portfolio";
 import { projects } from "../data/projects";
+import type { Translate } from "../i18n/language";
+import type { PagePath } from "../i18n/paths";
+import { useLanguage } from "../i18n/useLanguage";
 import pizzaTrackLogo from "../assets/projects/pizzatrack-logo.webp";
 
-const services = [
+type HomeService = {
+  icon: LucideIcon;
+  title: string;
+  audience: string;
+  text: string;
+  link: { to: PagePath; label: string };
+};
+
+const services = (t: Translate): HomeService[] => [
   {
     icon: Store,
-    title: "Siti web per attività locali",
-    audience: "Per negozi, locali, studi e artigiani.",
-    text: "Chi ti cerca su Google trova orari vecchi, o non ti trova. Con un sito tuo vede subito cosa fai, dove sei e come contattarti.",
-    link: { to: "/siti-web-ristoranti-cagliari", label: "Vedi i siti per ristoranti" },
+    title: t("Siti web per attività locali", "Websites for local businesses"),
+    audience: t("Per negozi, locali, studi e artigiani.", "For shops, restaurants, professional offices and artisans."),
+    text: t(
+      "Chi ti cerca su Google trova orari vecchi, o non ti trova. Con un sito tuo vede subito cosa fai, dove sei e come contattarti.",
+      "People who look you up on Google find old opening hours, or don't find you at all. With your own website they see right away what you do, where you are and how to reach you.",
+    ),
+    link: { to: "/siti-web-ristoranti-cagliari", label: t("Vedi i siti per ristoranti", "See restaurant websites") },
   },
   {
     icon: ClipboardList,
-    title: "Gestionali su misura",
-    audience: "Per chi lavora ancora con carta, Excel o WhatsApp.",
-    text: "Ordini, clienti e incassi sono sparsi tra quaderni e chat. Li metto in un unico programma, costruito su come lavori tu.",
-    link: { to: "/gestionali-su-misura-cagliari", label: "Scopri i gestionali" },
+    title: t("Gestionali su misura", "Custom software"),
+    audience: t(
+      "Per chi lavora ancora con carta, Excel o WhatsApp.",
+      "For businesses still running on paper, Excel or WhatsApp.",
+    ),
+    text: t(
+      "Ordini, clienti e incassi sono sparsi tra quaderni e chat. Li metto in un unico programma, costruito su come lavori tu.",
+      "Orders, customers and payments are scattered across notebooks and chats. I bring them together in a single program, built around the way you work.",
+    ),
+    link: { to: "/gestionali-su-misura-cagliari", label: t("Scopri i gestionali", "Discover custom software") },
   },
   {
     icon: ShoppingCart,
-    title: "E-commerce",
-    audience: "Per chi vende in negozio e vuole vendere anche online.",
-    text: "Rispondi a un messaggio alla volta per dire prezzi e disponibilità. Con un negozio online il cliente sceglie, paga e ordina da solo.",
-    link: { to: "/projects/velluto", label: "Guarda un progetto dimostrativo" },
+    title: t("E-commerce", "Online stores"),
+    audience: t("Per chi vende in negozio e vuole vendere anche online.", "For shops that want to sell online too."),
+    text: t(
+      "Rispondi a un messaggio alla volta per dire prezzi e disponibilità. Con un negozio online il cliente sceglie, paga e ordina da solo.",
+      "You answer one message at a time about prices and availability. With an online store, customers choose, order and pay on their own.",
+    ),
+    link: { to: "/projects/velluto", label: t("Guarda un progetto dimostrativo", "See a demo project") },
   },
 ];
 
 export default function Home() {
+  const { language, t } = useLanguage();
   return (
     <>
       <Hero />
@@ -40,14 +64,17 @@ export default function Home() {
       <section className="relative border-t border-white/5 py-24 md:py-32">
         <div className="mx-auto max-w-6xl px-6">
           <SectionHeader
-            eyebrow="Cosa faccio"
-            title="Di cosa ha bisogno la tua attività?"
-            subtitle="Farti trovare, lavorare con più ordine o vendere online: parti dal problema che vuoi risolvere."
+            eyebrow={t("Cosa faccio", "What I do")}
+            title={t("Di cosa ha bisogno la tua attività?", "What does your business need?")}
+            subtitle={t(
+              "Farti trovare, lavorare con più ordine o vendere online: parti dal problema che vuoi risolvere.",
+              "Being found, working in a more organized way or selling online: start from the problem you want to solve.",
+            )}
           />
           <div className="mt-16 grid gap-4 md:grid-cols-3">
-            {services.map((s, i) => (
-              <Reveal key={s.title} delay={i * 0.08}>
-                <Link
+            {services(t).map((s, i) => (
+              <Reveal key={s.link.to} delay={i * 0.08}>
+                <PageLink
                   to={s.link.to}
                   className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-7 transition duration-300 hover:border-sky-400/30 hover:bg-white/[0.04]"
                 >
@@ -62,7 +89,7 @@ export default function Home() {
                     {s.link.label}
                     <ArrowRight size={16} className="transition group-hover:translate-x-0.5" />
                   </span>
-                </Link>
+                </PageLink>
               </Reveal>
             ))}
           </div>
@@ -75,23 +102,26 @@ export default function Home() {
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <SectionHeader
               center={false}
-              eyebrow="Progetti"
-              title="Lavori in evidenza."
-              subtitle="Una selezione dei progetti che ho realizzato, dai gestionali agli e-commerce."
+              eyebrow={t("Progetti", "Projects")}
+              title={t("Lavori in evidenza.", "Featured work.")}
+              subtitle={t(
+                "Una selezione dei progetti che ho realizzato, dai gestionali agli e-commerce.",
+                "A selection of the projects I have built, from business software to online stores.",
+              )}
             />
             <Reveal>
-              <Link
+              <PageLink
                 to="/projects"
                 className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/[0.08]"
               >
-                Tutti i progetti
+                {t("Tutti i progetti", "All projects")}
                 <ArrowRight size={16} className="transition group-hover:translate-x-0.5" />
-              </Link>
+              </PageLink>
             </Reveal>
           </div>
           <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((p, i) => (
-              <Reveal key={p.title} delay={i * 0.08}>
+            {projects[language].map((p, i) => (
+              <Reveal key={p.slug} delay={i * 0.08}>
                 <ProjectCard project={p} />
               </Reveal>
             ))}
@@ -103,7 +133,7 @@ export default function Home() {
       <section className="relative border-t border-white/5 py-24 md:py-32">
         <div className="mx-auto max-w-6xl px-6">
           <Reveal>
-            <Link
+            <PageLink
               to="/delivery-system"
               className="group relative block overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-sky-500/15 via-[#0a1020] to-orange-500/10 p-8 md:p-14 transition hover:border-sky-400/30"
             >
@@ -112,7 +142,7 @@ export default function Home() {
               <div className="relative grid items-center gap-10 md:grid-cols-[auto_1fr_auto]">
                 <img
                   src={pizzaTrackLogo}
-                  alt="Logo PizzaTrack"
+                  alt={t("Logo PizzaTrack", "PizzaTrack logo")}
                   width={512}
                   height={512}
                   loading="lazy"
@@ -121,22 +151,22 @@ export default function Home() {
                 />
                 <div>
                   <span className="text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">
-                    Il mio prodotto
+                    {t("Il mio prodotto", "My own product")}
                   </span>
-                  <h2 className="mt-3 text-3xl md:text-4xl font-semibold tracking-tight text-white">
-                    PizzaTrack
-                  </h2>
+                  <h2 className="mt-3 text-3xl md:text-4xl font-semibold tracking-tight text-white">PizzaTrack</h2>
                   <p className="mt-3 max-w-2xl text-slate-300 leading-relaxed">
-                    Il gestionale per pizzerie che traccia le consegne in tempo reale, mostra i rider sulla mappa e
-                    calcola in automatico gli incassi di fine serata, separando contanti e POS.
+                    {t(
+                      "Il gestionale per pizzerie che traccia le consegne in tempo reale, mostra i rider sulla mappa e calcola in automatico gli incassi di fine serata, separando contanti e POS.",
+                      "Software for pizzerias that tracks deliveries in real time, shows riders on the map and automatically adds up the night's takings, with cash and card payments kept separate.",
+                    )}
                   </p>
                 </div>
                 <span className="inline-flex items-center gap-2 justify-self-start rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition group-hover:bg-slate-200 md:justify-self-end">
-                  Scopri PizzaTrack
+                  {t("Scopri PizzaTrack", "Discover PizzaTrack")}
                   <ArrowRight size={16} className="transition group-hover:translate-x-0.5" />
                 </span>
               </div>
-            </Link>
+            </PageLink>
           </Reveal>
         </div>
       </section>
@@ -144,7 +174,7 @@ export default function Home() {
       {/* ------------------------------------------------------ TECNOLOGIE */}
       <section className="relative border-t border-white/5 py-12">
         <div className="mx-auto max-w-6xl px-6 text-center">
-          <h2 className="text-sm font-medium text-slate-400">Le tecnologie che uso</h2>
+          <h2 className="text-sm font-medium text-slate-400">{t("Le tecnologie che uso", "The technologies I use")}</h2>
           <ul className="mt-5 flex flex-wrap justify-center gap-2">
             {skills.map((skill) => (
               <li
@@ -163,19 +193,22 @@ export default function Home() {
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[400px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-500/10 blur-[140px]" />
         <div className="relative mx-auto max-w-3xl px-6 text-center">
           <SectionHeader
-            eyebrow="Contatti"
-            title="Hai un progetto in mente?"
-            subtitle="Raccontami la tua idea: insieme troviamo la soluzione migliore per realizzarla."
+            eyebrow={t("Contatti", "Contact")}
+            title={t("Hai un progetto in mente?", "Have a project in mind?")}
+            subtitle={t(
+              "Raccontami la tua idea: insieme troviamo la soluzione migliore per realizzarla.",
+              "Tell me about your idea: together we'll find the best way to make it happen.",
+            )}
           />
           <Reveal delay={0.1}>
             <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Link
+              <PageLink
                 to="/contact"
                 className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-slate-900 transition hover:bg-slate-200"
               >
-                Scrivimi
+                {t("Scrivimi", "Write to me")}
                 <ArrowRight size={16} className="transition group-hover:translate-x-0.5" />
-              </Link>
+              </PageLink>
               <a
                 href={contacts.whatsapp}
                 target="_blank"
